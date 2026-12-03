@@ -1,0 +1,69 @@
+{
+  "name": "@braispe/design-system",
+  "version": "0.1.0",
+  "description": "Brais design system: CSS tokens and components, Tailwind CSS v4 theme, JS tokens, icons and brand assets.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Brais (https://brais.pe)",
+  "homepage": "https://github.com/diegobrice/design-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegobrice/design-system.git"
+  },
+  "bugs": "https://github.com/diegobrice/design-system/issues",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css",
+    "tailwindcss",
+    "icons",
+    "brais"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "TRADEMARK.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/js/index.js",
+  "types": "./dist/js/index.d.ts",
+  "style": "./dist/css/brais.css",
+  "exports": {
+    ".": {
+      "types": "./dist/js/index.d.ts",
+      "default": "./dist/js/index.js"
+    },
+    "./css": "./dist/css/brais.css",
+    "./tokens.css": "./dist/css/tokens.css",
+    "./fonts.css": "./dist/css/fonts.css",
+    "./tailwind.css": "./dist/css/tailwind.css",
+    "./tokens/*": "./dist/tokens/*",
+    "./fonts/*": "./dist/fonts/*",
+    "./logos/*": "./dist/logos/*",
+    "./favicons/*": "./dist/favicons/*",
+    "./icons/*": "./dist/icons/*",
+    "./elements/*": "./dist/elements/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "build:png": "python3 scripts/export_png.py",
+    "fonts": "python3 scripts/fetch_fonts.py",
+    "check": "publint && attw --pack . --profile esm-only --entrypoints .",
+    "changeset": "changeset",
+    "release": "changeset publish"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
+    "publint": "^0.3.25",
+    "typescript": "^7.0.2"
+  }
+}

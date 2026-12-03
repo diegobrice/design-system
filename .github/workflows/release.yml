@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    # Off until the npm package and its trusted publisher exist.
+    # Turn on with: gh variable set NPM_RELEASE --body on
+    if: vars.NPM_RELEASE == 'on'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # version commit, tags, GitHub releases
+      pull-requests: write   # "Version packages" pull request
+      id-token: write        # npm trusted publishing (OIDC) + provenance
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - uses: changesets/action@v2
+        with:
+          publish-script: npm run release
+          pr-title: Version packages
+          commit-message: Version packages

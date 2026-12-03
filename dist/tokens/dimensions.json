@@ -1,0 +1,98 @@
+{
+  "space": {
+    "1": {
+      "$type": "number",
+      "$value": 4
+    },
+    "2": {
+      "$type": "number",
+      "$value": 8
+    },
+    "3": {
+      "$type": "number",
+      "$value": 12
+    },
+    "4": {
+      "$type": "number",
+      "$value": 16
+    },
+    "5": {
+      "$type": "number",
+      "$value": 20
+    },
+    "6": {
+      "$type": "number",
+      "$value": 24
+    },
+    "8": {
+      "$type": "number",
+      "$value": 32
+    },
+    "10": {
+      "$type": "number",
+      "$value": 40
+    },
+    "12": {
+      "$type": "number",
+      "$value": 48
+    },
+    "16": {
+      "$type": "number",
+      "$value": 64
+    },
+    "20": {
+      "$type": "number",
+      "$value": 80
+    },
+    "24": {
+      "$type": "number",
+      "$value": 96
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "Checkboxes"
+    },
+    "sm": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Small elements, square tags"
+    },
+    "md": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Form fields, alerts, icon containers"
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 24,
+      "$description": "Cards"
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 32,
+      "$description": "Large blocks, hero, modals"
+    },
+    "pill": {
+      "$type": "number",
+      "$value": 999,
+      "$description": "Buttons, chips, tag bubbles"
+    }
+  },
+  "control-height": {
+    "sm": {
+      "$type": "number",
+      "$value": 40
+    },
+    "md": {
+      "$type": "number",
+      "$value": 48
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 56
+    }
+  }
+}

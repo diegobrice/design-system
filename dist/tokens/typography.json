@@ -1,0 +1,348 @@
+{
+  "fontFamilies": {
+    "heading": {
+      "value": "Bricolage Grotesque",
+      "type": "fontFamilies"
+    },
+    "body": {
+      "value": "DM Sans",
+      "type": "fontFamilies"
+    }
+  },
+  "Web Desktop": {
+    "Display": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "80",
+        "lineHeight": "100%",
+        "letterSpacing": "-4.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 1": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "56",
+        "lineHeight": "105%",
+        "letterSpacing": "-3.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 2": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "Bold",
+        "fontSize": "40",
+        "lineHeight": "110%",
+        "letterSpacing": "-2.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 3": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "Bold",
+        "fontSize": "28",
+        "lineHeight": "120%",
+        "letterSpacing": "-1.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 4": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "Bold",
+        "fontSize": "21",
+        "lineHeight": "130%",
+        "letterSpacing": "-1.0%",
+        "textCase": "none"
+      }
+    },
+    "Stat": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "64",
+        "lineHeight": "100%",
+        "letterSpacing": "-3.0%",
+        "textCase": "none"
+      }
+    },
+    "Lead": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Regular",
+        "fontSize": "22",
+        "lineHeight": "150%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Body": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Regular",
+        "fontSize": "17",
+        "lineHeight": "160%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Body strong": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "17",
+        "lineHeight": "160%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Small": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Regular",
+        "fontSize": "14",
+        "lineHeight": "150%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Label": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "13",
+        "lineHeight": "120%",
+        "letterSpacing": "8.0%",
+        "textCase": "uppercase"
+      }
+    },
+    "Button": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "16",
+        "lineHeight": "100%",
+        "letterSpacing": "0.5%",
+        "textCase": "none"
+      }
+    }
+  },
+  "Web Mobile": {
+    "Display": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "44",
+        "lineHeight": "100%",
+        "letterSpacing": "-4.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 1": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "36",
+        "lineHeight": "105%",
+        "letterSpacing": "-3.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 2": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "Bold",
+        "fontSize": "28",
+        "lineHeight": "110%",
+        "letterSpacing": "-2.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 3": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "Bold",
+        "fontSize": "22",
+        "lineHeight": "120%",
+        "letterSpacing": "-1.5%",
+        "textCase": "none"
+      }
+    },
+    "Heading 4": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "Bold",
+        "fontSize": "19",
+        "lineHeight": "130%",
+        "letterSpacing": "-1.0%",
+        "textCase": "none"
+      }
+    },
+    "Stat": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "40",
+        "lineHeight": "100%",
+        "letterSpacing": "-3.0%",
+        "textCase": "none"
+      }
+    },
+    "Lead": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Regular",
+        "fontSize": "19",
+        "lineHeight": "150%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Body": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Regular",
+        "fontSize": "16",
+        "lineHeight": "160%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Body strong": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "16",
+        "lineHeight": "160%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Small": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Regular",
+        "fontSize": "14",
+        "lineHeight": "150%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Label": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "12",
+        "lineHeight": "120%",
+        "letterSpacing": "8.0%",
+        "textCase": "uppercase"
+      }
+    },
+    "Button": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "16",
+        "lineHeight": "100%",
+        "letterSpacing": "0.5%",
+        "textCase": "none"
+      }
+    }
+  },
+  "Social 1080": {
+    "Post title": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "120",
+        "lineHeight": "100%",
+        "letterSpacing": "-4.0%",
+        "textCase": "none"
+      }
+    },
+    "Video hook": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "96",
+        "lineHeight": "102%",
+        "letterSpacing": "-3.5%",
+        "textCase": "none"
+      }
+    },
+    "Video captions": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "64",
+        "lineHeight": "110%",
+        "letterSpacing": "-1.0%",
+        "textCase": "none"
+      }
+    },
+    "Post subtitle": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Bold",
+        "fontSize": "48",
+        "lineHeight": "120%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Post body": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Medium",
+        "fontSize": "40",
+        "lineHeight": "135%",
+        "letterSpacing": "0%",
+        "textCase": "none"
+      }
+    },
+    "Signature / handle": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.body}",
+        "fontWeight": "Medium",
+        "fontSize": "30",
+        "lineHeight": "120%",
+        "letterSpacing": "1.0%",
+        "textCase": "none"
+      }
+    }
+  }
+}

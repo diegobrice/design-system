@@ -1,0 +1,142 @@
+{
+  "bg": {
+    "page": {
+      "$type": "color",
+      "$value": "{mist.950}",
+      "$description": "Page background"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{mist.900}",
+      "$description": "Cards, modals, menus"
+    },
+    "surface-alt": {
+      "$type": "color",
+      "$value": "{mist.800}",
+      "$description": "Secondary areas, inputs"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{blue.600}",
+      "$description": "Brand blocks (hero, banners)"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{yellow.400}",
+      "$description": "Highlights, stickers, badges"
+    },
+    "brand-subtle": {
+      "$type": "color",
+      "$value": "{blue.950}",
+      "$description": "Chips, icons, selection"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{mist.50}",
+      "$description": "Headings and paragraphs"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{mist.300}",
+      "$description": "Descriptions, subtitles"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{mist.400}",
+      "$description": "Hints, dates, notes"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{blue.300}",
+      "$description": "Links inside text"
+    },
+    "on-brand": {
+      "$type": "color",
+      "$value": "{white}",
+      "$description": "Text on electric blue"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{mist.950}",
+      "$description": "Text on yellow"
+    }
+  },
+  "action": {
+    "primary": {
+      "$type": "color",
+      "$value": "{blue.500}",
+      "$description": "Primary button"
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{blue.600}",
+      "$description": "Primary button on hover"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{white}",
+      "$description": "Primary button text"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{mist.800}",
+      "$description": "Dividers, card borders"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{mist.500}",
+      "$description": "Input borders"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{yellow.400}",
+      "$description": "Focus ring (keyboard)"
+    }
+  },
+  "status": {
+    "success": {
+      "$type": "color",
+      "$value": "{green.400}",
+      "$description": "Success text and icons"
+    },
+    "success-bg": {
+      "$type": "color",
+      "$value": "{green.950}",
+      "$description": "Success alert background"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{orange.400}",
+      "$description": "Warning text and icons"
+    },
+    "warning-bg": {
+      "$type": "color",
+      "$value": "{orange.950}",
+      "$description": "Warning alert background"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{red.400}",
+      "$description": "Error text and icons"
+    },
+    "error-bg": {
+      "$type": "color",
+      "$value": "{red.950}",
+      "$description": "Error alert background"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{blue.300}",
+      "$description": "Info text and icons"
+    },
+    "info-bg": {
+      "$type": "color",
+      "$value": "{blue.950}",
+      "$description": "Info alert background"
+    }
+  }
+}
