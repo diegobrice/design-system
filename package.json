@@ -1,6 +1,6 @@
 {
   "name": "@braispe/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Brais design system: CSS tokens and components, Tailwind CSS v4 theme, JS tokens, icons and brand assets.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
