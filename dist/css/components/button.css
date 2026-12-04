@@ -1,0 +1,65 @@
+/* Brais · button component. Built from src/components/button.css: do not edit by hand.
+   Needs the tokens: @import "@braispe/design-system/tokens.css"; (and base.css for .brais-base). */
+
+/* ---------- Buttons ----------
+   Public custom properties. All optional: unset, the button looks as before. Set them on :root,
+   on a container or on your own class; they reach every variant except --text and disabled.
+     --brais-button-border-width    border width                    (2px)
+     --brais-button-border-color    border color                    (depends on the variant)
+     --brais-button-shadow          box-shadow at rest              (--brais-shadow-hard; --sm: hard-sm; --secondary: none)
+     --brais-button-shadow-hover    box-shadow on hover             (the rest shadow)
+     --brais-button-lift            how far it rises on hover       (0px)
+     --brais-button-shadow-active   box-shadow while pressed        (0 2px 0, shadow color)
+     --brais-button-press           how far it sinks when pressed   (4px)
+   --bold is a preset of these properties. */
+.brais-button {
+  --_bg: var(--brais-color-action-primary); --_bg-hover: var(--brais-color-action-primary-hover); --_ink: var(--brais-color-action-text);
+  --_border: transparent; --_shadow: var(--brais-shadow-hard); --_shadow-active: 0 2px 0 var(--brais-color-shadow-hard);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--brais-space-2);
+  min-height: var(--brais-control-height-md); padding: 0 var(--brais-space-6);
+  border: var(--brais-button-border-width, var(--brais-border-width-md)) solid var(--brais-button-border-color, var(--_border)); border-radius: var(--brais-radius-pill);
+  background: var(--_bg); color: var(--_ink);
+  font: 700 var(--brais-font-size-button)/1 var(--brais-font-body); letter-spacing: .005em; text-decoration: none; white-space: nowrap;
+  box-shadow: var(--brais-button-shadow, var(--_shadow)); cursor: pointer; user-select: none;
+  transition: background-color var(--brais-duration-fast) var(--brais-ease-out), transform var(--brais-duration-fast) var(--brais-ease-out), box-shadow var(--brais-duration-fast) var(--brais-ease-out);
+}
+.brais-button:hover { background: var(--_bg-hover); color: var(--_ink); transform: translateY(calc(-1 * var(--brais-button-lift, 0px))); box-shadow: var(--brais-button-shadow-hover, var(--brais-button-shadow, var(--_shadow))); }
+.brais-button:active { transform: translateY(var(--brais-button-press, 4px)); box-shadow: var(--brais-button-shadow-active, var(--_shadow-active)); }
+.brais-button:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 3px; }
+.brais-button .brais-icon { width: 1.35em; height: 1.35em; margin-inline-start: -.2em; }
+
+.brais-button--secondary { --_bg: transparent; --_bg-hover: var(--brais-color-bg-brand-subtle); --_ink: var(--brais-color-text-primary); --_border: var(--brais-color-border-brand); --_shadow: none; --_shadow-active: none; }
+.brais-button--accent { --_bg: var(--brais-color-bg-accent); --_bg-hover: var(--brais-color-yellow-300); --_ink: var(--brais-color-text-on-accent); }
+/* White: for blue, yellow or night brand blocks. Stays white in dark mode */
+.brais-button--white { --_bg: var(--brais-color-white); --_bg-hover: var(--brais-color-blue-50); --_ink: var(--brais-color-mist-950); }
+.brais-button--text { --_bg: transparent; --_bg-hover: var(--brais-color-bg-brand-subtle); --_ink: var(--brais-color-text-link); padding-inline: var(--brais-space-4); }
+.brais-button--sm { min-height: var(--brais-control-height-sm); padding-inline: var(--brais-space-4); font-size: .875rem; --_shadow: var(--brais-shadow-hard-sm); }
+.brais-button--lg { min-height: var(--brais-control-height-lg); padding-inline: var(--brais-space-8); font-size: 1.125rem; }
+.brais-button--block { width: 100%; }
+.brais-button--icon { padding: 0; width: var(--brais-control-height-md); }
+
+/* Bold: the brais.pe look. Night border, deeper hard shadow, rises on hover */
+.brais-button--bold {
+  --brais-button-border-width: var(--brais-border-width-xl);
+  --brais-button-border-color: var(--brais-color-text-primary);
+  --brais-button-shadow: var(--brais-shadow-hard-md);
+  --brais-button-shadow-hover: var(--brais-shadow-hard-xl);
+  --brais-button-lift: 3px;
+  --brais-button-shadow-active: 0 1px 0 var(--brais-color-shadow-hard);
+}
+.brais-button--bold.brais-button--sm { --brais-button-shadow: var(--brais-shadow-hard-sm); }
+
+/* Text buttons and disabled buttons never take a shadow or move, whatever the public properties say */
+.brais-button.brais-button--text { --brais-button-border-color: transparent; --brais-button-shadow: none; --brais-button-shadow-hover: none; --brais-button-shadow-active: none; --brais-button-lift: 0px; }
+.brais-button[disabled], .brais-button[aria-disabled="true"] {
+  --_bg: var(--brais-color-bg-surface-alt); --_bg-hover: var(--brais-color-bg-surface-alt); --_ink: var(--brais-color-text-muted);
+  --brais-button-border-color: var(--brais-color-border-subtle); --brais-button-shadow: none; --brais-button-shadow-hover: none; --brais-button-shadow-active: none; --brais-button-lift: 0px; --brais-button-press: 0px;
+  cursor: not-allowed; transform: none;
+}
+.brais-button[aria-busy="true"] { cursor: progress; }
+.brais-button[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: brais-spin .8s linear infinite; }
+@keyframes brais-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brais-button:hover, .brais-button:active { transform: none; }
+}

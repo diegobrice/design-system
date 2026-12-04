@@ -1,0 +1,2 @@
+/* ---------- Eyebrow ---------- */
+.brais-eyebrow { font: 700 var(--brais-font-size-label)/1.2 var(--brais-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brais-color-text-link); margin: 0; }

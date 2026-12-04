@@ -29,6 +29,18 @@ RADII = [("xs", 6, "Checkboxes"), ("sm", 10, "Small elements, square tags"),
          ("md", 16, "Form fields, alerts, icon containers"),
          ("lg", 24, "Cards"), ("xl", 32, "Large blocks, hero, modals"), ("pill", 999, "Buttons, chips, tag bubbles")]
 CONTROL_HEIGHTS = [("sm", 40), ("md", 48), ("lg", 56)]
+BORDER_WIDTHS = [("hairline", 1, "Dividers, card borders at rest"),
+                 ("sm", 1.5, "Inputs and form controls"),
+                 ("md", 2, "Outlined components: buttons, alerts, notifications, featured card"),
+                 ("lg", 2.5, "Bold small elements: stickers, icon boxes, check marks"),
+                 ("xl", 3, "Bold large elements: --bold buttons, cards and FAQ")]
+# Hard shadows: a solid block offset straight down. name, offset in px, usage
+HARD_SHADOWS = [("xs", 3, "Stickers and small badges"),
+                ("sm", 4, "Small buttons, alerts, notifications"),
+                ("md", 5, "Bold buttons at rest, open FAQ items"),
+                ("lg", 6, "Primary buttons: the default hard shadow (--brais-shadow-hard)"),
+                ("xl", 8, "Featured cards, bold buttons on hover")]
+HARD_DEFAULT = "lg"  # --brais-shadow-hard is an alias of this step
 MOTION = [("duration-fast", "120ms", "Hover, press"), ("duration-medium", "200ms", "Open, expand"),
           ("duration-slow", "320ms", "Section entrances"),
           ("ease-out", "cubic-bezier(.2, .8, .2, 1)", "Almost everything: starts fast, settles softly"),
@@ -47,8 +59,18 @@ SEMANTIC_EXTRA = [
 SHADOWS = [
     ("shadow-soft", f"0 1px 2px rgb(var({NS}shadow-rgb) / .06), 0 4px 14px rgb(var({NS}shadow-rgb) / .06)", "Cards at rest"),
     ("shadow-medium", f"0 12px 32px rgb(var({NS}shadow-rgb) / .12)", "Card hover, dropdown menus"),
-    ("shadow-hard", f"0 6px 0 var({NS}color-shadow-hard)", "The Brais signature: primary buttons and featured card"),
+    *[(f"shadow-hard-{n}", f"0 {px}px 0 var({NS}color-shadow-hard)", d) for n, px, d in HARD_SHADOWS],
+    ("shadow-hard", f"var({NS}shadow-hard-{HARD_DEFAULT})", "The Brais signature: primary buttons. Alias of shadow-hard-lg"),
 ]
+NIGHT = color.PAL["mist"][950]
+
+
+def hard(px, c=NIGHT):
+    return f"0 {px}px 0 {c}"
+
+
+def px(v):
+    return f"{v:g}px"
 
 
 def val(ref):
@@ -73,12 +95,17 @@ def tokens_css():
          ":root {", "  /* Color · primitives */", f"  {NS}color-white: #FFFFFF;"]
     for key in color.SCALES:
         L += [f"  {NS}color-{key}-{st}: {color.PAL[key][st]};" for st in color.STEPS]
+    L += ["  /* Color · external: other brands' colors, NOT part of the Brais palette */"]
+    L += [f"  {NS}color-external-{n}: {h};" for n, h, _ in color.EXTERNAL]
     L += ["", "  /* Typography */", f"  {NS}font-heading: {typo.stack('heading')};", f"  {NS}font-body: {typo.stack('body')};"]
     for i, _, f, w, a, b, lh, ls, up, _u in typo.WEB:
         L.append(f"  {NS}font-size-{i}: {typo.fluid(a, b)};")
-    L += ["", "  /* Spacing (4 px base) */"] + [f"  {NS}space-{n}: {px / 16:g}rem; /* {px}px */" for n, px in SPACE]
-    L += ["", "  /* Radii */"] + [f"  {NS}radius-{n}: {px}px;" for n, px, _ in RADII]
-    L += ["", "  /* Control heights (buttons, fields) */"] + [f"  {NS}control-height-{n}: {px}px;" for n, px in CONTROL_HEIGHTS]
+    L += ["  /* Font widths (Bricolage Grotesque wdth axis): use with font-stretch */"]
+    L += [f"  {NS}font-width-{n}: {pct}%;" for n, pct, _ in typo.WIDTHS]
+    L += ["", "  /* Spacing (4 px base) */"] + [f"  {NS}space-{n}: {v / 16:g}rem; /* {v}px */" for n, v in SPACE]
+    L += ["", "  /* Radii */"] + [f"  {NS}radius-{n}: {v}px;" for n, v, _ in RADII]
+    L += ["", "  /* Border widths */"] + [f"  {NS}border-width-{n}: {px(v)};" for n, v, _ in BORDER_WIDTHS]
+    L += ["", "  /* Control heights (buttons, fields) */"] + [f"  {NS}control-height-{n}: {v}px;" for n, v in CONTROL_HEIGHTS]
     L += ["", "  /* Motion */"] + [f"  {NS}{n}: {v};" for n, v, _ in MOTION]
     L += ["", "  /* Layout */"] + [f"  {NS}{n}: {v};" for n, v in LAYOUT]
     L += ["", "  /* Shadows */"] + [f"  {NS}{n}: {v};" for n, v, _ in SHADOWS]
@@ -92,14 +119,40 @@ def tokens_css():
     for i, _, f, w, a, b, lh, ls, up, _u in typo.WEB:
         extra = " text-transform: uppercase;" if up else ""
         extra += " font-variant-numeric: tabular-nums lining-nums;" if i == "stat" else ""
+        extra += f" font-stretch: var({NS}font-width-{typo.WEB_WIDTH[i]});" if i in typo.WEB_WIDTH else ""
         L.append(f".brais-text-{i} {{ font-family: var({NS}font-{f}); font-size: var({NS}font-size-{i}); font-weight: {w}; "
                  f"line-height: {lh}; letter-spacing: {ls}em;{extra} }}")
     return "\n".join(L) + "\n"
 
 
+COMPONENTS_HEADER = """/* ==========================================================================
+   Brais · Components. Built from src/components/: edit there, not here.
+   They only use semantic tokens, so they work in light and dark mode as is.
+   Prefixed "brais-" so they never clash with other styles.
+   ========================================================================== */
+"""
+
+
+def components():
+    """(name, css) for each src/components/*.css, in the order of src/components/order.txt."""
+    src = ROOT / "src" / "components"
+    names = (src / "order.txt").read_text().split()
+    files = {p.stem for p in src.glob("*.css")}
+    if set(names) != files:
+        raise SystemExit(f"src/components/order.txt and the .css files differ: {sorted(set(names) ^ files)}")
+    return [(n, (src / f"{n}.css").read_text()) for n in names]
+
+
 def brais_css():
     # No fonts here: load css/fonts.css (self-hosted) or your own @font-face rules.
-    return tokens_css() + "\n" + (ROOT / "src" / "components.css").read_text()
+    return tokens_css() + "\n" + COMPONENTS_HEADER + "".join("\n" + css for _, css in components())
+
+
+def component_css(name, css):
+    """One component on its own. url()s are relative to dist/css/, one folder up from here."""
+    head = (f"/* Brais · {name} component. Built from src/components/{name}.css: do not edit by hand.\n"
+            f"   Needs the tokens: @import \"@braispe/design-system/tokens.css\"; (and base.css for .brais-base). */\n\n")
+    return head + css.replace('url("../', 'url("../../')
 
 
 def tailwind_v4():
@@ -108,15 +161,18 @@ def tailwind_v4():
          "@theme {", "  --color-*: initial;", "  --color-white: #FFFFFF;"]
     for key in color.SCALES:
         L += [f"  --color-{key}-{st}: {color.PAL[key][st]};" for st in color.STEPS]
+    L += [f"  --color-external-{n}: {h};" for n, h, _ in color.EXTERNAL]
     L += [f"  --font-heading: {typo.stack('heading')};", f"  --font-body: {typo.stack('body')};"]
     for i, _, f, w, a, b, lh, ls, up, _u in typo.WEB:
         L += [f"  --text-{i}: {typo.fluid(a, b)};", f"  --text-{i}--line-height: {lh};",
               f"  --text-{i}--letter-spacing: {ls}em;", f"  --text-{i}--font-weight: {w};"]
     L += ["  --spacing: 0.25rem;"]
-    L += [f"  --radius-{n}: {px}px;" for n, px, _ in RADII if n != "pill"]
-    L += [f"  --breakpoint-{n}: {px / 16:g}rem;" for n, px, _ in BREAKPOINTS]
+    L += [f"  --radius-{n}: {v}px;" for n, v, _ in RADII if n != "pill"]
+    L += [f"  --breakpoint-{n}: {v / 16:g}rem;" for n, v, _ in BREAKPOINTS]
     L += ["  --shadow-soft: 0 1px 2px rgb(10 20 51 / .06), 0 4px 14px rgb(10 20 51 / .06);",
-          "  --shadow-medium: 0 12px 32px rgb(10 20 51 / .12);", "  --shadow-hard: 0 6px 0 #0A1433;",
+          "  --shadow-medium: 0 12px 32px rgb(10 20 51 / .12);"]
+    L += [f"  --shadow-hard-{n}: {hard(v)};" for n, v, _ in HARD_SHADOWS]
+    L += [f"  --shadow-hard: {hard(dict((n, v) for n, v, _ in HARD_SHADOWS)[HARD_DEFAULT])};",
           "  --ease-out: cubic-bezier(.2, .8, .2, 1);", "  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);", "}", ""]
     return "\n".join(L)
 
@@ -124,16 +180,21 @@ def tailwind_v4():
 def figma_dimensions():
     num = lambda v, d=None: {"$type": "number", "$value": v, **({"$description": d} if d else {})}  # noqa: E731
     return {
-        "space": {str(n): num(px) for n, px in SPACE},
-        "radius": {n: num(px, d) for n, px, d in RADII},
-        "control-height": {n: num(px) for n, px in CONTROL_HEIGHTS},
+        "space": {str(n): num(v) for n, v in SPACE},
+        "radius": {n: num(v, d) for n, v, d in RADII},
+        "control-height": {n: num(v) for n, v in CONTROL_HEIGHTS},
+        "border-width": {n: num(v, d) for n, v, d in BORDER_WIDTHS},
+        "shadow-hard-offset": {n: num(v, d) for n, v, d in HARD_SHADOWS},
+        "font-width": {n: num(v, d) for n, v, d in typo.WIDTHS},
     }
 
 
 def icon_sprite():
     """Web sprite: the stroke takes the text color (currentColor), the accent comes from --brais-icon-accent."""
     accent = f"var({NS}icon-accent, #F5E100)"
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" style="display:none">']
+    # width/height/viewBox on the root: bundlers that read image dimensions (Next.js static
+    # imports) refuse an SVG without them. They do not affect <use href="sprite.svg#…">.
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" style="display:none">']
     for k in elem.ICON_ORDER:
         body = elem.icon_svg(k, "duotone", stroke="currentColor", accent=accent, standalone=False)
         body = body.replace(f'fill="{accent}"', f'style="fill:{accent}"')
@@ -151,7 +212,8 @@ def camel(name):
 
 def js_tokens():
     hexval = lambda ref: ref if ref.startswith("#") or ref == "transparent" else color.ref_hex(ref)  # noqa: E731
-    color_out = {"white": color.WHITE, **{k: {st: color.PAL[k][st] for st in color.STEPS} for k in color.SCALES}}
+    color_out = {"white": color.WHITE, **{k: {st: color.PAL[k][st] for st in color.STEPS} for k in color.SCALES},
+                 "external": {camel(n): h for n, h, _ in color.EXTERNAL}}
     theme = {}
     for mode, idx in (("light", 0), ("dark", 1)):
         t = {}
@@ -168,37 +230,46 @@ def js_tokens():
               "lineHeight": lh, "letterSpacing": f"{ls}em"}
         if up:
             st["textTransform"] = "uppercase"
+        if i in typo.WEB_WIDTH:
+            st["fontStretch"] = f"{typo.width(typo.WEB_WIDTH[i])}%"
         text_styles[camel(i)] = st
     return {
         "color": color_out,
         "theme": theme,
         "font": {"family": {k: typo.stack(k) for k in typo.FONTS},
-                 "size": {camel(i): typo.fluid(a, b) for i, _, f, w, a, b, lh, ls, up, _u in typo.WEB}},
+                 "size": {camel(i): typo.fluid(a, b) for i, _, f, w, a, b, lh, ls, up, _u in typo.WEB},
+                 "width": {n: f"{pct}%" for n, pct, _ in typo.WIDTHS}},
         "textStyle": text_styles,
-        "space": {n: f"{px / 16:g}rem" for n, px in SPACE},
-        "radius": {n: f"{px}px" for n, px, _ in RADII},
-        "controlHeight": {n: f"{px}px" for n, px in CONTROL_HEIGHTS},
+        "space": {n: f"{v / 16:g}rem" for n, v in SPACE},
+        "radius": {n: f"{v}px" for n, v, _ in RADII},
+        "borderWidth": {n: px(v) for n, v, _ in BORDER_WIDTHS},
+        "controlHeight": {n: f"{v}px" for n, v in CONTROL_HEIGHTS},
         "shadow": {"soft": "0 1px 2px rgb(10 20 51 / .06), 0 4px 14px rgb(10 20 51 / .06)",
-                   "medium": "0 12px 32px rgb(10 20 51 / .12)", "hard": "0 6px 0 #0A1433"},
+                   "medium": "0 12px 32px rgb(10 20 51 / .12)",
+                   "hard": hard(dict((n, v) for n, v, _ in HARD_SHADOWS)[HARD_DEFAULT]),
+                   **{camel(f"hard-{n}"): hard(v) for n, v, _ in HARD_SHADOWS}},
         "motion": {"duration": {camel(n.split("-", 1)[1]): v for n, v, _ in MOTION if n.startswith("duration")},
                    "ease": {camel(n.split("-", 1)[1]): v for n, v, _ in MOTION if n.startswith("ease")}},
         "layout": {camel(n): v for n, v in LAYOUT},
-        "breakpoint": {n: px for n, px, _ in BREAKPOINTS},
+        "breakpoint": {n: v for n, v, _ in BREAKPOINTS},
+        "iconNames": list(elem.ICON_ORDER),
     }
 
 
 JS_DOC = {
-    "color": "Color primitives: white plus 11-step scales (50–950).",
+    "color": "Color primitives: white, 11-step scales (50–950) and external (other brands' colors, not Brais colors).",
     "theme": "Semantic colors resolved to hex, per mode. Same names as the --brais-color-* CSS variables.",
-    "font": "Font stacks and the fluid type scale (CSS clamp() values).",
+    "font": "Font stacks, the fluid type scale (CSS clamp() values) and Bricolage widths (for font-stretch).",
     "textStyle": "Complete text styles, ready to spread into a style object.",
     "space": "Spacing scale on a 4 px base, in rem.",
     "radius": "Corner radii.",
+    "borderWidth": "Border widths.",
     "controlHeight": "Heights of buttons and form fields.",
-    "shadow": "Shadows (light mode values).",
+    "shadow": "Shadows (light mode values). hard is the same as hardLg.",
     "motion": "Durations and easing curves.",
     "layout": "Page layout measures.",
     "breakpoint": "Breakpoints in px (min-width).",
+    "iconNames": "Names of the 33 icons in icons/sprite.svg, used as #brais-icon-{name}.",
 }
 
 
@@ -218,10 +289,17 @@ def index_js(data):
     return "\n".join(out)
 
 
+def ts_tuple(items):
+    return "readonly [\n" + "".join(f"  {json.dumps(x)},\n" for x in items) + "]"
+
+
 def index_dts(data):
     out = ["// Brais design tokens. Generated by scripts/tokens.py: do not edit by hand.", ""]
     for k, v in data.items():
-        out += [f"/** {JS_DOC[k]} */", f"export declare const {k}: {ts_type(v)};", ""]
+        t = ts_tuple(v) if isinstance(v, list) else ts_type(v)
+        out += [f"/** {JS_DOC[k]} */", f"export declare const {k}: {t};", ""]
+    out += ["/** Name of an icon in icons/sprite.svg (symbol id brais-icon-{name}). */",
+            "export type IconName = (typeof iconNames)[number];", ""]
     return "\n".join(out)
 
 
@@ -229,6 +307,9 @@ def build(dist):
     for d in ("css", "tokens", "icons"):
         (dist / d).mkdir(parents=True, exist_ok=True)
     (dist / "css" / "brais.css").write_text(brais_css())
+    (dist / "css" / "components").mkdir(parents=True, exist_ok=True)
+    for name, css in components():
+        (dist / "css" / "components" / f"{name}.css").write_text(component_css(name, css))
     (dist / "css" / "tokens.css").write_text(tokens_css())
     (dist / "css" / "tailwind.css").write_text(tailwind_v4())
     (dist / "tokens" / "dimensions.json").write_text(json.dumps(figma_dimensions(), ensure_ascii=False, indent=2) + "\n")
@@ -238,4 +319,4 @@ def build(dist):
     (dist / "js" / "index.js").write_text(index_js(data))
     (dist / "js" / "index.d.ts").write_text(index_dts(data))
     size = (dist / "css" / "brais.css").stat().st_size
-    print(f"✓ tokens · brais.css {size / 1024:.1f} KB · tailwind · figma · sprite · js")
+    print(f"✓ tokens · brais.css {size / 1024:.1f} KB · {len(components())} components · tailwind · figma · sprite · js")

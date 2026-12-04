@@ -1,0 +1,10 @@
+/* ---------- Alert ---------- */
+/* Alert · "featured" style: surface, dark border and hard shadow; icon in a box with the status background */
+.brais-alert { --_tone: var(--brais-color-status-info); --_tint: var(--brais-color-status-info-bg); display: flex; gap: var(--brais-space-3); align-items: flex-start; padding: var(--brais-space-4); background: var(--brais-color-bg-surface); border: var(--brais-border-width-md) solid var(--brais-color-text-primary); border-radius: var(--brais-radius-md); box-shadow: var(--brais-shadow-hard-sm); font-size: .9375rem; line-height: 1.5; color: var(--brais-color-text-primary); }
+.brais-alert > div { align-self: center; }
+.brais-alert strong { display: block; color: var(--_tone); }
+.brais-alert .brais-icon { box-sizing: border-box; width: 44px; height: 44px; padding: 8px; border-radius: var(--brais-radius-sm); background: var(--_tint); color: var(--_tone); --brais-icon-accent: var(--brais-color-bg-accent); }
+.brais-alert--success { --_tone: var(--brais-color-status-success); --_tint: var(--brais-color-status-success-bg); }
+.brais-alert--warning { --_tone: var(--brais-color-status-warning); --_tint: var(--brais-color-status-warning-bg); }
+.brais-alert--error { --_tone: var(--brais-color-status-error); --_tint: var(--brais-color-status-error-bg); }
+.brais-alert--info { --_tone: var(--brais-color-status-info); --_tint: var(--brais-color-status-info-bg); }

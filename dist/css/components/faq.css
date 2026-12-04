@@ -1,0 +1,41 @@
+/* Brais · faq component. Built from src/components/faq.css: do not edit by hand.
+   Needs the tokens: @import "@braispe/design-system/tokens.css"; (and base.css for .brais-base). */
+
+/* ---------- FAQ ----------
+   Public custom properties (all optional; unset, the FAQ looks as before):
+     --brais-faq-border-width   (1px)                 --brais-faq-border-color   (border-subtle)
+     --brais-faq-radius         (--brais-radius-md)
+     --brais-faq-bg             (bg-surface)          --brais-faq-bg-open        (the closed background)
+     --brais-faq-shadow-open    (none)
+   --bold is a preset of these properties, plus a yellow toggle. */
+.brais-faq { display: grid; gap: var(--brais-space-3); }
+.brais-faq details {
+  background: var(--brais-faq-bg, var(--brais-color-bg-surface));
+  border: var(--brais-faq-border-width, var(--brais-border-width-hairline)) solid var(--brais-faq-border-color, var(--brais-color-border-subtle));
+  border-radius: var(--brais-faq-radius, var(--brais-radius-md));
+  transition: background-color var(--brais-duration-medium) var(--brais-ease-out), box-shadow var(--brais-duration-medium) var(--brais-ease-out);
+}
+.brais-faq details[open] { background: var(--brais-faq-bg-open, var(--brais-faq-bg, var(--brais-color-bg-surface))); box-shadow: var(--brais-faq-shadow-open, none); }
+.brais-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--brais-space-4); align-items: center; padding: var(--brais-space-4) var(--brais-space-5); font: 700 var(--brais-font-size-h4)/1.3 var(--brais-font-heading); letter-spacing: -.01em; color: var(--brais-color-text-primary); border-radius: var(--brais-faq-radius, var(--brais-radius-md)); }
+.brais-faq summary::-webkit-details-marker { display: none; }
+.brais-faq summary::after { content: ""; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--brais-color-bg-brand-subtle) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 10v12M10 16h12' stroke='%231F3BFF' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; transition: transform var(--brais-duration-medium) var(--brais-ease-out); }
+.brais-faq details[open] summary::after { transform: rotate(45deg); }
+.brais-faq summary:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 2px; }
+.brais-faq details > div { padding: 0 var(--brais-space-5) var(--brais-space-5); color: var(--brais-color-text-secondary); font-size: 1rem; line-height: 1.6; }
+
+/* Bold: thick night border, soft yellow when open, yellow toggle with a night plus sign */
+.brais-faq--bold {
+  --brais-faq-border-width: var(--brais-border-width-xl);
+  --brais-faq-border-color: var(--brais-color-text-primary);
+  --brais-faq-radius: var(--brais-radius-lg);
+  --brais-faq-bg: var(--brais-color-bg-surface-alt);
+  --brais-faq-bg-open: var(--brais-color-bg-accent-subtle);
+  --brais-faq-shadow-open: var(--brais-shadow-hard-md);
+}
+.brais-faq--bold summary::after {
+  box-sizing: border-box; width: 36px; height: 36px; border: var(--brais-border-width-lg) solid var(--brais-color-text-primary);
+  background-color: var(--brais-color-bg-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 10v12M10 16h12' stroke='%230A1433' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  transition: transform var(--brais-duration-slow) var(--brais-ease-bounce), background-color var(--brais-duration-medium);
+}
+.brais-faq--bold details[open] summary::after { background-color: var(--brais-color-white); }

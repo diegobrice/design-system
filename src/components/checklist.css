@@ -1,0 +1,4 @@
+/* ---------- Checklist ---------- */
+.brais-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--brais-space-2); }
+.brais-checklist li { display: flex; gap: var(--brais-space-2); align-items: flex-start; font-size: .9688rem; line-height: 1.45; color: var(--brais-color-text-primary); }
+.brais-checklist li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--brais-color-bg-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.6L14 7.5' fill='none' stroke='%230A1433' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }

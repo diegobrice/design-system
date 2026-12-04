@@ -1,0 +1,43 @@
+/* Brais · form component. Built from src/components/form.css: do not edit by hand.
+   Needs the tokens: @import "@braispe/design-system/tokens.css"; (and base.css for .brais-base). */
+
+/* ---------- Forms ---------- */
+.brais-field { display: grid; gap: var(--brais-space-2); }
+.brais-label { font: 700 .9375rem/1.3 var(--brais-font-body); color: var(--brais-color-text-primary); }
+.brais-label .brais-optional { font-weight: 400; color: var(--brais-color-text-muted); }
+.brais-hint { font-size: var(--brais-font-size-small); line-height: 1.45; color: var(--brais-color-text-muted); margin: 0; display: flex; gap: var(--brais-space-1); align-items: flex-start; }
+.brais-input {
+  width: 100%; min-height: var(--brais-control-height-md); padding: var(--brais-space-3) var(--brais-space-4);
+  background: var(--brais-color-bg-surface-alt); color: var(--brais-color-text-primary);
+  border: var(--brais-border-width-sm) solid var(--brais-color-border-strong); border-radius: var(--brais-radius-md);
+  font: 400 1rem/1.4 var(--brais-font-body);
+  transition: border-color var(--brais-duration-fast), box-shadow var(--brais-duration-fast), background-color var(--brais-duration-fast);
+}
+.brais-input::placeholder { color: var(--brais-color-text-muted); opacity: 1; }
+.brais-input:hover { border-color: var(--brais-color-text-secondary); }
+.brais-input:focus { outline: none; border-color: var(--brais-color-action-primary); background: var(--brais-color-bg-surface); box-shadow: 0 0 0 4px var(--brais-color-bg-brand-subtle); }
+.brais-input:focus-visible { outline: 2px solid var(--brais-color-border-focus); outline-offset: 1px; }
+textarea.brais-input { min-height: 120px; resize: vertical; }
+select.brais-input { appearance: none; padding-right: var(--brais-space-10); cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.brais-field--error .brais-input { border-color: var(--brais-color-status-error); }
+.brais-field--error .brais-hint { color: var(--brais-color-status-error); font-weight: 700; }
+.brais-field--success .brais-input { border-color: var(--brais-color-status-success); }
+.brais-field--success .brais-hint { color: var(--brais-color-status-success); font-weight: 700; }
+.brais-input:disabled { opacity: .6; cursor: not-allowed; }
+.brais-prefix { display: flex; align-items: stretch; }
+.brais-prefix > span { display: grid; place-items: center; padding-inline: var(--brais-space-4); background: var(--brais-color-bg-brand-subtle); color: var(--brais-color-text-primary); border: var(--brais-border-width-sm) solid var(--brais-color-border-strong); border-right: 0; border-radius: var(--brais-radius-md) 0 0 var(--brais-radius-md); font-weight: 700; font-size: .9375rem; }
+.brais-prefix > .brais-input { border-radius: 0 var(--brais-radius-md) var(--brais-radius-md) 0; }
+
+.brais-option { display: flex; gap: var(--brais-space-3); align-items: flex-start; cursor: pointer; font-size: 1rem; line-height: 1.4; padding-block: var(--brais-space-1); }
+.brais-option input {
+  appearance: none; flex: none; width: 24px; height: 24px; margin: 0; display: grid; place-items: center;
+  border: var(--brais-border-width-md) solid var(--brais-color-border-strong); border-radius: var(--brais-radius-xs); background: var(--brais-color-bg-surface); cursor: pointer;
+  transition: background-color var(--brais-duration-fast), border-color var(--brais-duration-fast);
+}
+.brais-option input[type="radio"] { border-radius: 50%; }
+.brais-option input:checked { background: var(--brais-color-action-primary); border-color: var(--brais-color-action-primary); }
+.brais-option input[type="checkbox"]:checked::after { content: ""; width: 11px; height: 6px; border: 3px solid var(--brais-color-action-text); border-top: 0; border-right: 0; transform: translateY(-2px) rotate(-45deg); }
+.brais-option input[type="radio"]:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brais-color-action-text); }
+.brais-option input:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 2px; }

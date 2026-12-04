@@ -1,0 +1,23 @@
+/* Brais · hero component. Built from src/components/hero.css: do not edit by hand.
+   Needs the tokens: @import "@braispe/design-system/tokens.css"; (and base.css for .brais-base). */
+
+/* ---------- Hero ---------- */
+.brais-hero-zone { container-type: inline-size; }
+.brais-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: var(--brais-space-10); padding: var(--brais-space-20) var(--brais-gutter); background: var(--brais-color-bg-page); }
+.brais-hero__text { display: grid; gap: var(--brais-space-5); justify-items: start; position: relative; z-index: 1; }
+.brais-hero__title { margin: 0; padding: 0; font: 800 clamp(2.5rem, 1.2rem + 5.2cqi, 5rem)/1.02 var(--brais-font-heading); letter-spacing: -.045em; color: var(--brais-color-text-primary); text-wrap: balance; }
+.brais-hero__subtitle { margin: 0; max-width: 40ch; font: 400 var(--brais-font-size-lead)/1.5 var(--brais-font-body); color: var(--brais-color-text-secondary); }
+.brais-hero__actions { display: flex; flex-wrap: wrap; gap: var(--brais-space-3); padding-top: var(--brais-space-2); }
+.brais-hero__note { margin: 0; font-size: var(--brais-font-size-small); color: var(--brais-color-text-muted); display: flex; gap: var(--brais-space-2); align-items: center; }
+.brais-hero__visual { position: relative; }
+.brais-hero__visual svg { width: 100%; height: auto; display: block; }
+/* Illustrations have a night-blue outline: in dark mode they sit on a light panel (tokens --brais-color-bg-illustration / --brais-illustration-padding) */
+.brais-hero__visual { background: var(--brais-color-bg-illustration); padding: var(--brais-illustration-padding); border-radius: var(--brais-radius-xl); }
+.brais-hero--brand .brais-hero__visual { background: none; padding: 0; }
+.brais-hero--brand { background: var(--brais-color-bg-brand); }
+.brais-hero--brand .brais-hero__title, .brais-hero--brand .brais-hero__subtitle, .brais-hero--brand .brais-hero__note { color: var(--brais-color-text-on-brand); }
+.brais-hero--brand .brais-eyebrow { color: var(--brais-color-bg-accent); }
+@container (max-width: 760px) {
+  .brais-hero { grid-template-columns: 1fr; padding-block: var(--brais-space-12) var(--brais-space-10); gap: var(--brais-space-8); }
+  .brais-hero__actions .brais-button { flex: 1 1 100%; }
+}

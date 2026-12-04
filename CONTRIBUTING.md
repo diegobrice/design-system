@@ -13,8 +13,8 @@ Everything in `dist/` is generated. Never edit it by hand: change the source and
 | `scripts/tokens.py` | `brais.css`, `tokens.css`, Tailwind theme, JS/TS, Figma dimensions, icon sprite |
 | `scripts/build.py` | Runs all of the above in order |
 | `scripts/export_png.py` | Favicon and app icon PNGs (macOS + Chrome only) |
-| `scripts/fetch_fonts.py` | Downloads the woff2 files into `src/fonts/` |
-| `src/components.css` | Hand-written components (appended to `brais.css`) |
+| `scripts/fetch_fonts.py` | Downloads the woff2 files into `src/fonts/` and checks their axes with fontTools |
+| `src/components/*.css` | Hand-written components, one file each. `order.txt` sets their order in `brais.css`; each is also published alone in `dist/css/components/` |
 | `src/fonts/` | Font files, OFL licenses and `fonts.json` |
 | `docs/` | Documentation (not published to npm) |
 

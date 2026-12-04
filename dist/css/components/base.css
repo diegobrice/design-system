@@ -1,0 +1,26 @@
+/* Brais · base component. Built from src/components/base.css: do not edit by hand.
+   Needs the tokens: @import "@braispe/design-system/tokens.css"; (and base.css for .brais-base). */
+
+/* ---------- Base ---------- */
+.brais-base {
+  background: var(--brais-color-bg-page);
+  color: var(--brais-color-text-primary);
+  font-family: var(--brais-font-body);
+  font-size: var(--brais-font-size-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.brais-base *, .brais-base *::before, .brais-base *::after { box-sizing: border-box; }
+.brais-container { width: 100%; max-width: var(--brais-content-width); margin-inline: auto; padding-inline: var(--brais-gutter); }
+.brais-highlight { background: var(--brais-color-bg-accent); color: var(--brais-color-text-on-accent); padding: 0 .12em; border-radius: .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.brais-icon { width: 1.5em; height: 1.5em; flex: none; display: inline-block; vertical-align: middle; }
+.brais-dark-only { display: none !important; }
+[data-theme="dark"] .brais-dark-only { display: revert !important; }
+[data-theme="dark"] .brais-light-only { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brais-dark-only { display: revert !important; }
+  :root:not([data-theme="light"]) .brais-light-only { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brais-base *, .brais-base *::before, .brais-base *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}

@@ -94,5 +94,76 @@
       "$type": "number",
       "$value": 56
     }
+  },
+  "border-width": {
+    "hairline": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Dividers, card borders at rest"
+    },
+    "sm": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Inputs and form controls"
+    },
+    "md": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Outlined components: buttons, alerts, notifications, featured card"
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 2.5,
+      "$description": "Bold small elements: stickers, icon boxes, check marks"
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 3,
+      "$description": "Bold large elements: --bold buttons, cards and FAQ"
+    }
+  },
+  "shadow-hard-offset": {
+    "xs": {
+      "$type": "number",
+      "$value": 3,
+      "$description": "Stickers and small badges"
+    },
+    "sm": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Small buttons, alerts, notifications"
+    },
+    "md": {
+      "$type": "number",
+      "$value": 5,
+      "$description": "Bold buttons at rest, open FAQ items"
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "Primary buttons: the default hard shadow (--brais-shadow-hard)"
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Featured cards, bold buttons on hover"
+    }
+  },
+  "font-width": {
+    "condensed": {
+      "$type": "number",
+      "$value": 78,
+      "$description": "Big headlines: display-xl, section titles on brand pages"
+    },
+    "compact": {
+      "$type": "number",
+      "$value": 85,
+      "$description": "Card titles and ribbons set in Bricolage"
+    },
+    "normal": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Default width"
+    }
   }
 }

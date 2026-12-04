@@ -26,6 +26,15 @@ web · app · laptop · tablet · code · automation · flow · ai · bot · cha
 search · store · sales · reports · customers · time · money · card · mail · calendar · appointment ·
 location · document · security · support · idea · review · cart · check · click · arrow
 
+In JS/TS the same list is exported as `iconNames` (a readonly tuple), and `IconName` is the
+union of its values:
+
+```ts
+import { iconNames, type IconName } from "@braispe/design-system";
+iconNames.length; // 33
+const name: IconName = "chat"; // "chta" is a type error
+```
+
 ## On the web: the sprite
 
 `sprite.svg` holds every icon as a `<symbol id="brais-icon-{name}">`. The outline takes the text
@@ -37,9 +46,43 @@ Serve the file (copy it to your public folder or let your bundler emit it) and r
 <svg class="brais-icon" aria-hidden="true"><use href="/icons/sprite.svg#brais-icon-chat"></use></svg>
 ```
 
+### Colors: `currentColor` and `--brais-icon-accent`
+
+Each symbol draws its outline with `currentColor` and its fill with
+`var(--brais-icon-accent, #F5E100)`. Both are inherited, so you color an icon from its parent or
+from the `<svg>` itself; a `<use>` reference cannot be styled from inside.
+
 ```css
-.my-card { color: var(--brais-color-text-primary); --brais-icon-accent: var(--brais-color-bg-accent); }
+.my-card  { color: var(--brais-color-text-primary); --brais-icon-accent: var(--brais-color-bg-accent); }
+.on-brand { color: #fff; --brais-icon-accent: var(--brais-color-yellow-400); }  /* on electric blue */
+.on-yellow { --brais-icon-accent: #fff; }                                         /* on a yellow block */
 ```
+
+```html
+<svg class="brais-icon" style="--brais-icon-accent: var(--brais-color-external-whatsapp)" aria-hidden="true">
+  <use href="/icons/sprite.svg#brais-icon-chat"></use>
+</svg>
+```
+
+Without the variable the accent is lemon yellow. Decorative icons get `aria-hidden="true"`; an icon
+that carries meaning on its own gets `role="img"` and `aria-label`.
+
+### A typed `<Icon>` component (React / Next.js)
+
+```tsx
+import sprite from "@braispe/design-system/icons/sprite.svg"; // Next.js emits it, same origin
+import type { IconName } from "@braispe/design-system";
+
+export function Icon({ name, label }: { name: IconName; label?: string }) {
+  return (
+    <svg className="brais-icon" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <use href={`${sprite.src}#brais-icon-${name}`} />
+    </svg>
+  );
+}
+```
+
+Without a bundler that imports SVGs, copy `sprite.svg` to `public/` and use `/sprite.svg#brais-icon-${name}`.
 
 `<use>` only loads external files from the same origin. To use the sprite cross-origin, inline it
 once in the page (`<body>` start) and reference `#brais-icon-chat` without a file name.

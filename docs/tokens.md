@@ -14,8 +14,9 @@ They are generated from one source (`scripts/`), so CSS, Tailwind, JavaScript an
 --brais-font-size-h1            type size
 --brais-space-4                 spacing
 --brais-radius-lg               corner radius
+--brais-border-width-xl         border width
 --brais-control-height-md       button / field height
---brais-shadow-hard             shadow
+--brais-shadow-hard-md          shadow
 --brais-duration-fast           motion duration
 --brais-ease-out                easing curve
 --brais-content-width           layout
@@ -49,6 +50,22 @@ In Tailwind the base unit is the same (`--spacing: 0.25rem`), so `p-4` = `--brai
 | `--brais-radius-xl` | 32px | Large blocks, hero, modals |
 | `--brais-radius-pill` | 999px | Buttons, chips, tag bubbles |
 
+There is no 28 px step: it would sit between `lg` and `xl` with no role of its own. Cards use
+`lg`; a page that wants rounder cards can set `--brais-card-radius` (see [components](components.md)).
+
+## Border widths
+
+| Token | Value | Use |
+|---|---|---|
+| `--brais-border-width-hairline` | 1px | Dividers, card borders at rest |
+| `--brais-border-width-sm` | 1.5px | Inputs and form controls |
+| `--brais-border-width-md` | 2px | Outlined components: buttons, alerts, notifications, featured card |
+| `--brais-border-width-lg` | 2.5px | Bold small elements: stickers, icon boxes, check marks |
+| `--brais-border-width-xl` | 3px | Bold large elements: `--bold` buttons, cards and FAQ |
+
+The border color of "bold" elements is `--brais-color-text-primary` (night blue; light in dark mode).
+JS: `borderWidth.xl`. Tailwind: use the width directly (`border-3`, `border-[2.5px]`).
+
 ## Control heights
 
 `--brais-control-height-sm` 40px · `-md` 48px (default) · `-lg` 56px. Buttons and fields share them.
@@ -59,7 +76,21 @@ In Tailwind the base unit is the same (`--spacing: 0.25rem`), so `p-4` = `--brai
 |---|---|
 | `--brais-shadow-soft` | Cards at rest |
 | `--brais-shadow-medium` | Card hover, dropdown menus |
-| `--brais-shadow-hard` | The Brais signature: a solid night-blue block under primary buttons and the featured card |
+| `--brais-shadow-hard` | The Brais signature: a solid night-blue block under primary buttons. Alias of `--brais-shadow-hard-lg` |
+
+Hard shadows are a solid block offset straight down, in `--brais-color-shadow-hard` (night blue;
+black in dark mode). The scale follows the size of the element:
+
+| Token | Value | Use |
+|---|---|---|
+| `--brais-shadow-hard-xs` | 0 3px 0 | Stickers and small badges |
+| `--brais-shadow-hard-sm` | 0 4px 0 | Small buttons, alerts, notifications |
+| `--brais-shadow-hard-md` | 0 5px 0 | Bold buttons at rest, open FAQ items |
+| `--brais-shadow-hard-lg` | 0 6px 0 | Primary buttons (`--brais-shadow-hard`) |
+| `--brais-shadow-hard-xl` | 0 8px 0 | Featured cards, bold buttons on hover |
+
+When an element rises on hover, grow its shadow by the same amount (5 px + 3 px lift = 8 px), so
+the shadow's bottom edge stays put. JS: `shadow.hardMd`. Tailwind: `shadow-hard-md`.
 
 Soft shadows are built from `--brais-shadow-rgb`, so they turn black in dark mode.
 
@@ -91,6 +122,6 @@ cannot be used inside media queries, so there are no `--brais-breakpoint-*` vari
 |---|---|---|
 | CSS | `dist/css/tokens.css` | All variables + `.brais-text-*` classes, light and dark |
 | Tailwind v4 | `dist/css/tailwind.css` | `@theme` block; replaces the default color palette |
-| JavaScript | `dist/js/index.js` | `color`, `theme`, `font`, `textStyle`, `space`, `radius`, `controlHeight`, `shadow`, `motion`, `layout`, `breakpoint` |
-| Figma | `dist/tokens/primitives.json`, `theme-light.json`, `theme-dark.json`, `dimensions.json` | W3C design tokens format (Figma Variables import) |
+| JavaScript | `dist/js/index.js` | `color`, `theme`, `font`, `textStyle`, `space`, `radius`, `borderWidth`, `controlHeight`, `shadow`, `motion`, `layout`, `breakpoint`, `iconNames` (+ type `IconName`) |
+| Figma | `dist/tokens/primitives.json`, `theme-light.json`, `theme-dark.json`, `dimensions.json` | W3C design tokens format (Figma Variables import). `dimensions.json` also has `border-width`, `shadow-hard-offset` and `font-width` |
 | Tokens Studio | `dist/tokens/typography.json` | Text styles |

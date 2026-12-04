@@ -1,0 +1,22 @@
+/* ---------- Navigation (container queries: adapts to the width it is placed in) ---------- */
+.brais-nav-zone { container-type: inline-size; }
+.brais-nav { position: relative; display: flex; align-items: center; gap: var(--brais-space-6); min-height: 72px; padding: var(--brais-space-3) var(--brais-gutter); background: var(--brais-color-bg-surface); border-bottom: var(--brais-border-width-hairline) solid var(--brais-color-border-subtle); }
+.brais-nav__logo { display: flex; align-items: center; flex: none; }
+.brais-nav__logo img { height: 34px; width: auto; display: block; }
+.brais-nav__links { display: flex; gap: var(--brais-space-1); margin: 0 0 0 auto; padding: 0; list-style: none; }
+.brais-nav__links a { display: block; padding: var(--brais-space-2) var(--brais-space-3); border-radius: var(--brais-radius-pill); color: var(--brais-color-text-secondary); font: 700 .9375rem/1.4 var(--brais-font-body); text-decoration: none; }
+.brais-nav__links a:hover { color: var(--brais-color-text-primary); background: var(--brais-color-bg-surface-alt); }
+.brais-nav__links a[aria-current="page"] { color: var(--brais-color-text-link); background: var(--brais-color-bg-brand-subtle); }
+.brais-nav__links a:focus-visible, .brais-nav__menu:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 2px; }
+.brais-nav__menu { display: none; margin-left: auto; width: 48px; height: 48px; border-radius: var(--brais-radius-md); border: var(--brais-border-width-sm) solid var(--brais-color-border-subtle); background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary); cursor: pointer; place-items: center; }
+.brais-nav__menu svg { width: 24px; height: 24px; }
+@container (max-width: 760px) {
+  .brais-nav { gap: var(--brais-space-3); }
+  .brais-nav__menu { display: grid; }
+  .brais-nav__cta { display: none; }
+  .brais-nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 10; flex-direction: column; gap: 0; margin: 0; padding: var(--brais-space-3) var(--brais-gutter) var(--brais-space-5); background: var(--brais-color-bg-surface); border-bottom: var(--brais-border-width-hairline) solid var(--brais-color-border-subtle); box-shadow: var(--brais-shadow-medium); }
+  .brais-nav[data-open="true"] .brais-nav__links { display: flex; }
+  .brais-nav__links a { padding: var(--brais-space-3) var(--brais-space-4); font-size: 1.0625rem; }
+  .brais-nav__links .brais-nav__cta-mobile { display: block; margin-top: var(--brais-space-3); }
+}
+.brais-nav__cta-mobile { display: none; }

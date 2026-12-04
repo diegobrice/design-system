@@ -1,0 +1,9 @@
+/* Brais · notification component. Built from src/components/notification.css: do not edit by hand.
+   Needs the tokens: @import "@braispe/design-system/tokens.css"; (and base.css for .brais-base). */
+
+/* ---------- Notification ---------- */
+/* Notification: floating card with a hard shadow. Sits on top of photos, mockups or the hero */
+.brais-notification { display: inline-flex; align-items: center; gap: var(--brais-space-3); padding: var(--brais-space-3) var(--brais-space-5) var(--brais-space-3) var(--brais-space-3); background: var(--brais-color-bg-surface); border: var(--brais-border-width-md) solid var(--brais-color-text-primary); border-radius: var(--brais-radius-lg); box-shadow: var(--brais-shadow-hard-sm); color: var(--brais-color-text-primary); line-height: 1.3; }
+.brais-notification .brais-icon { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 8px; border-radius: var(--brais-radius-sm); background: var(--brais-color-blue-600); color: #fff; --brais-icon-accent: var(--brais-color-yellow-400); }
+.brais-notification strong { display: block; font-weight: 700; }
+.brais-notification small { display: block; color: var(--brais-color-text-secondary); font-size: .875rem; }

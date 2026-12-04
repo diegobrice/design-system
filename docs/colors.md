@@ -63,6 +63,7 @@ Use these in interfaces, not the scales: they switch between light and dark mode
 | `--brais-color-bg-brand` | blue-600 | blue-600 | Brand blocks (hero, banners) |
 | `--brais-color-bg-accent` | yellow-400 | yellow-400 | Highlights, stickers, badges |
 | `--brais-color-bg-brand-subtle` | blue-100 | blue-950 | Chips, icons, selection |
+| `--brais-color-bg-accent-subtle` | yellow-100 | yellow-950 | Soft yellow panels: open FAQ items, tips |
 | `--brais-color-bg-illustration` | transparent | mist-100 | Panel behind illustrations |
 | `--brais-color-text-primary` | mist-950 | mist-50 | Headings and paragraphs |
 | `--brais-color-text-secondary` | mist-700 | mist-300 | Descriptions, subtitles |
@@ -80,6 +81,19 @@ Use these in interfaces, not the scales: they switch between light and dark mode
 | `--brais-color-status-{success,warning,error,info}` | green-700 · orange-700 · red-600 · blue-600 | green-400 · orange-400 · red-400 · blue-300 | Status text and icons |
 | `--brais-color-status-{…}-bg` | the `50` step | the `950` step | Status backgrounds |
 | `--brais-color-shadow-hard` | mist-950 | black | Color of the hard shadow |
+
+## External colors
+
+Other brands' colors that a Brais page sometimes needs next to its own. **They are not Brais
+colors**: use them only for that brand (a WhatsApp button, a chat mockup), never as decoration,
+backgrounds or accents. They do not change with dark mode.
+
+| Color | Hex | CSS | Tailwind | JS | Use |
+|---|---|---|---|---|---|
+| WhatsApp green | `#25D366` | `--brais-color-external-whatsapp` | `bg-external-whatsapp` | `color.external.whatsapp` | WhatsApp buttons and icons. Night text on it, never white |
+| WhatsApp bubble | `#D9FDD3` | `--brais-color-external-whatsapp-bubble` | `bg-external-whatsapp-bubble` | `color.external.whatsappBubble` | Outgoing message bubble in chat mockups |
+
+In Figma they are in `primitives.json` under the `external` group.
 
 ## Contrast
 

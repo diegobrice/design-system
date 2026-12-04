@@ -37,9 +37,11 @@
       "default": "./dist/js/index.js"
     },
     "./css": "./dist/css/brais.css",
+    "./brais.css": "./dist/css/brais.css",
     "./tokens.css": "./dist/css/tokens.css",
     "./fonts.css": "./dist/css/fonts.css",
     "./tailwind.css": "./dist/css/tailwind.css",
+    "./components/*": "./dist/css/components/*",
     "./tokens/*": "./dist/tokens/*",
     "./fonts/*": "./dist/fonts/*",
     "./logos/*": "./dist/logos/*",

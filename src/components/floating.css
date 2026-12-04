@@ -1,0 +1,8 @@
+/* ---------- Floating button (WhatsApp) ---------- */
+.brais-floating { position: fixed; right: var(--brais-space-5); bottom: var(--brais-space-5); z-index: 50; display: inline-flex; align-items: center; gap: var(--brais-space-2); min-height: 56px; padding: 0 var(--brais-space-5) 0 var(--brais-space-4); border-radius: var(--brais-radius-pill); background: var(--brais-color-action-primary); color: var(--brais-color-action-text); font: 700 1rem/1 var(--brais-font-body); text-decoration: none; box-shadow: var(--brais-shadow-hard), var(--brais-shadow-medium); }
+.brais-floating:hover { background: var(--brais-color-action-primary-hover); color: var(--brais-color-action-text); }
+.brais-floating:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 3px; }
+.brais-floating svg { width: 30px; height: 30px; }
+/* In WhatsApp green (an external color, only for WhatsApp links) with night text and a night border */
+.brais-floating--whatsapp { background: var(--brais-color-external-whatsapp); color: var(--brais-color-text-on-accent); border: var(--brais-border-width-xl) solid var(--brais-color-mist-950); --brais-icon-accent: var(--brais-color-white); }
+.brais-floating--whatsapp:hover { background: var(--brais-color-external-whatsapp); color: var(--brais-color-text-on-accent); filter: brightness(1.06); }

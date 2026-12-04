@@ -1,5 +1,10 @@
 # Theming and dark mode
 
+> **A light-only brand site must set `<html data-theme="light">`.** Without it, the semantic
+> tokens (`--brais-color-bg-page`, `--brais-color-text-primary`, the components…) switch to dark
+> on any visitor whose operating system is in dark mode, while your own fixed colors (the blue
+> hero, yellow blocks) stay as they are. brais.pe is such a site.
+
 ## How it works
 
 `tokens.css` (also inside `brais.css`) defines the semantic colors three times:
@@ -51,6 +56,7 @@ toggle.addEventListener("click", () => {
   `--brais-color-bg-illustration` (a light panel) with `--brais-illustration-padding`, as
   `.brais-hero__visual` does.
 - The hard shadow turns black in dark mode (`--brais-color-shadow-hard`).
+- External colors (`--brais-color-external-whatsapp`…) never change with the mode.
 
 ## Tailwind
 

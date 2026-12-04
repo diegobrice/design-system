@@ -1,0 +1,46 @@
+/* ---------- Cards ----------
+   Public custom properties. All optional: unset, cards look as before. They override every
+   variant (--featured, --brand), so a page can restyle all its cards at once.
+     --brais-card-border-width    (1px; --featured: 2px)
+     --brais-card-border-color    (border-subtle; --featured: text-primary; --brand: transparent)
+     --brais-card-radius          (--brais-radius-lg)
+     --brais-card-shadow          (shadow-soft; --featured: shadow-hard-xl)
+     --brais-card-shadow-hover    (shadow-medium; only on link cards, <a class="brais-card">)
+     --brais-card-lift            (4px; how far a link card rises on hover)
+   --bold is a preset of these properties. */
+.brais-card {
+  --_border-width: var(--brais-border-width-hairline); --_border-color: var(--brais-color-border-subtle); --_shadow: var(--brais-shadow-soft);
+  container-type: inline-size; position: relative; display: flex; flex-direction: column; gap: var(--brais-space-3); padding: var(--brais-space-6);
+  background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary);
+  border: var(--brais-card-border-width, var(--_border-width)) solid var(--brais-card-border-color, var(--_border-color));
+  border-radius: var(--brais-card-radius, var(--brais-radius-lg)); box-shadow: var(--brais-card-shadow, var(--_shadow));
+}
+.brais-card h3, .brais-card h4 { margin: 0; padding: 0; font: 700 clamp(1.25rem, 9cqi, 1.75rem)/1.2 var(--brais-font-heading); letter-spacing: -.015em; color: var(--brais-color-text-primary); }
+.brais-card p { margin: 0; color: var(--brais-color-text-secondary); font-size: 1rem; line-height: 1.55; }
+.brais-card__icon { width: 64px; height: 64px; border-radius: var(--brais-radius-md); background: var(--brais-color-bg-brand-subtle); display: grid; place-items: center; }
+.brais-card__icon svg { width: 40px; height: 40px; }
+.brais-card__footer { margin-top: auto; padding-top: var(--brais-space-2); display: flex; gap: var(--brais-space-3); flex-wrap: wrap; align-items: center; }
+a.brais-card { text-decoration: none; transition: transform var(--brais-duration-medium) var(--brais-ease-out), box-shadow var(--brais-duration-medium) var(--brais-ease-out); }
+a.brais-card:hover { transform: translateY(calc(-1 * var(--brais-card-lift, 4px))); box-shadow: var(--brais-card-shadow-hover, var(--brais-shadow-medium)); }
+a.brais-card:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 3px; }
+.brais-card--featured { --_border-width: var(--brais-border-width-md); --_border-color: var(--brais-color-text-primary); --_shadow: var(--brais-shadow-hard-xl); }
+.brais-card--brand { background: var(--brais-color-bg-brand); color: var(--brais-color-text-on-brand); --_border-color: transparent; }
+.brais-card--brand h3, .brais-card--brand h4, .brais-card--brand p { color: var(--brais-color-text-on-brand); }
+.brais-card__spark { position: absolute; top: -18px; right: -14px; width: 48px; height: 48px; }
+
+/* Bold: thick night border and a deep hard shadow. As a link it rises and the shadow grows with it */
+.brais-card--bold {
+  --brais-card-border-width: var(--brais-border-width-xl);
+  --brais-card-border-color: var(--brais-color-text-primary);
+  --brais-card-shadow: var(--brais-shadow-hard-xl);
+  --brais-card-lift: 6px;
+  --brais-card-shadow-hover: 0 14px 0 var(--brais-color-shadow-hard);
+}
+
+/* Price: big number for plan cards */
+.brais-price { font: 800 clamp(2.25rem, 16cqi, 4rem)/1 var(--brais-font-heading); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--brais-color-text-primary); }
+.brais-price small { font: 500 1rem/1 var(--brais-font-body); letter-spacing: 0; color: var(--brais-color-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  a.brais-card:hover { transform: none; }
+}

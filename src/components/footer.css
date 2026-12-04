@@ -1,0 +1,12 @@
+/* ---------- Footer ---------- */
+.brais-footer { background: var(--brais-color-mist-950); color: var(--brais-color-mist-300); padding: var(--brais-space-12) var(--brais-gutter) var(--brais-space-8); display: grid; gap: var(--brais-space-8); font-size: .9375rem; }
+.brais-footer__top { display: flex; flex-wrap: wrap; gap: var(--brais-space-8); justify-content: space-between; align-items: flex-start; }
+.brais-footer__brand { display: grid; gap: var(--brais-space-3); max-width: 300px; }
+.brais-footer__brand img { height: 36px; width: auto; }
+.brais-footer__brand p { margin: 0; color: var(--brais-color-mist-300); }
+.brais-footer h4 { margin: 0 0 var(--brais-space-3); padding: 0; font: 700 .8125rem/1.2 var(--brais-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brais-color-yellow-400); }
+.brais-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--brais-space-2); }
+.brais-footer a { color: var(--brais-color-white); text-decoration: none; }
+.brais-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brais-footer a:focus-visible { outline: 3px solid var(--brais-color-yellow-400); outline-offset: 2px; border-radius: 4px; }
+.brais-footer__bottom { border-top: var(--brais-border-width-hairline) solid var(--brais-color-mist-800); padding-top: var(--brais-space-5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--brais-space-3); font-size: var(--brais-font-size-small); color: var(--brais-color-mist-400); }

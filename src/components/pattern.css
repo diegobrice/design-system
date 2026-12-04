@@ -1,0 +1,5 @@
+/* ---------- Pattern backgrounds ---------- */
+/* Icon-pattern backgrounds. The SVGs ship in dist/elements/patterns/. Always put a solid block on top */
+.brais-pattern-bg { background: var(--brais-color-blue-600) url("../elements/patterns/pattern-blue.svg") center / 540px auto; }
+.brais-pattern-bg--mist { background: var(--brais-color-mist-100) url("../elements/patterns/pattern-mist.svg") center / 540px auto; }
+.brais-pattern-bg--night { background: var(--brais-color-mist-950) url("../elements/patterns/pattern-night.svg") center / 540px auto; }

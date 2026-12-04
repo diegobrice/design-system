@@ -29,6 +29,11 @@
       "$type": "color",
       "$value": "{blue.950}",
       "$description": "Chips, icons, selection"
+    },
+    "accent-subtle": {
+      "$type": "color",
+      "$value": "{yellow.950}",
+      "$description": "Soft yellow panels: open FAQ items, tips"
     }
   },
   "text": {

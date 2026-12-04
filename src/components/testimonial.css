@@ -1,0 +1,9 @@
+/* ---------- Testimonial (with avatar) ---------- */
+.brais-testimonial { display: grid; gap: var(--brais-space-4); }
+.brais-testimonial__bubble { position: relative; background: var(--brais-color-bg-surface); border: var(--brais-border-width-md) solid var(--brais-color-text-primary); border-radius: var(--brais-radius-lg); padding: var(--brais-space-6); margin-bottom: 18px; font: 700 1.1875rem/1.4 var(--brais-font-heading); letter-spacing: -.01em; color: var(--brais-color-text-primary); }
+.brais-testimonial__bubble::after { content: ""; position: absolute; left: 24px; bottom: -20px; width: 22px; height: 20px; background: var(--brais-color-bg-surface); border-left: var(--brais-border-width-md) solid var(--brais-color-text-primary); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.brais-testimonial__bubble::before { content: ""; position: absolute; left: 22px; bottom: -24px; width: 26px; height: 24px; background: var(--brais-color-text-primary); clip-path: polygon(0 0, 100% 0, 8% 100%, 0 100%); }
+.brais-testimonial__author { display: flex; gap: var(--brais-space-3); align-items: center; font-size: .9375rem; line-height: 1.35; }
+.brais-testimonial__author b { display: block; color: var(--brais-color-text-primary); }
+.brais-testimonial__author span span { color: var(--brais-color-text-muted); }
+.brais-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--brais-color-bg-accent); color: var(--brais-color-text-on-accent); display: grid; place-items: center; font: 800 1.125rem/1 var(--brais-font-heading); flex: none; }

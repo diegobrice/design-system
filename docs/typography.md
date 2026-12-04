@@ -4,7 +4,7 @@ Two families, both under the SIL Open Font License and bundled in the package:
 
 | Role | Family | Weights | Variable |
 |---|---|---|---|
-| Headings, prices, the logo | **Bricolage Grotesque** | 700, 800 | `--brais-font-heading` |
+| Headings, prices, the logo | **Bricolage Grotesque** | 700, 800 (file: 200–800) · width 75–100 % | `--brais-font-heading` |
 | Body, buttons, forms | **DM Sans** | 400, 500, 700 | `--brais-font-body` |
 
 ## Loading the fonts
@@ -14,7 +14,9 @@ Two families, both under the SIL Open Font License and bundled in the package:
 ```
 
 `fonts.css` declares variable woff2 files (latin and latin-ext subsets, `font-display: swap`) that
-ship in `dist/fonts/`. Nothing is requested from Google. `brais.css` does **not** load fonts by
+ship in `dist/fonts/`. Bricolage Grotesque keeps its three axes: optical size (`opsz` 12–96,
+automatic), width (`wdth` 75–100, declared as `font-stretch: 75% 100%`) and weight (`wght` 200–800).
+DM Sans has optical size and weight (400–700 declared). Nothing is requested from Google. `brais.css` does **not** load fonts by
 itself, so you can use your own `@font-face` rules or a font CDN instead.
 
 With Tailwind's standalone CLI, load `fonts.css` with its own `<link>`: the CLI inlines it without
@@ -22,12 +24,32 @@ rewriting the font URLs (Vite and PostCSS do rewrite them).
 
 The stacks fall back to `Arial Black` (headings) and the system UI font (body) while the fonts load.
 
+## Width (condensed headlines)
+
+Big headlines are set narrower than normal. Use `font-stretch` (CSS Fonts 4 also calls it
+`font-width`) with a width token; the browser maps it onto the `wdth` axis:
+
+| Token | Value | Use |
+|---|---|---|
+| `--brais-font-width-condensed` | 78% | Big headlines: `display-xl`, section titles on brand pages |
+| `--brais-font-width-compact` | 85% | Card titles and ribbons set in Bricolage |
+| `--brais-font-width-normal` | 100% | Default |
+
+```css
+.hero-title { font-stretch: var(--brais-font-width-condensed); }
+```
+
+Prefer `font-stretch` to `font-variation-settings: "wdth" 78`: it inherits and combines with
+`font-weight`, while `font-variation-settings` replaces every axis at once. JS: `font.width.condensed`.
+Tailwind: `font-stretch-(--brais-font-width-condensed)` (with `tokens.css` loaded) or `font-stretch-[78%]`.
+
 ## Web type scale
 
 Sizes are fluid: they grow from the mobile size at 375 px wide to the desktop size at 1280 px.
 
 | Style | Font | Weight | Mobile → desktop | Line height | Tracking | Use |
 |---|---|---|---|---|---|---|
+| `display-xl` | Heading | 800, condensed | 52 → 128 px | 0.9 | -0.035em | Home page hero and closing call to action, a few words |
 | `display` | Heading | 800 | 44 → 80 px | 1.0 | -0.045em | Website hero, the main line of a presentation |
 | `h1` | Heading | 800 | 36 → 56 px | 1.05 | -0.035em | Page title |
 | `h2` | Heading | 700 | 28 → 40 px | 1.1 | -0.025em | Section titles |
@@ -43,7 +65,7 @@ Sizes are fluid: they grow from the mobile size at 375 px wide to the desktop si
 
 How to use a style:
 
-- **CSS class:** `.brais-text-h1` sets family, size, weight, line height and tracking.
+- **CSS class:** `.brais-text-h1` sets family, size, weight, line height and tracking (and width, for `display-xl`).
 - **Variable:** `--brais-font-size-h1` is the size only.
 - **Tailwind:** `font-heading text-h1` (`text-*` carries line height, tracking and weight).
 - **JS:** `textStyle.h1` is a complete style object; `font.size.h1` is the size only.

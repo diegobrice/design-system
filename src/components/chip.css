@@ -1,0 +1,26 @@
+/* ---------- Chips ----------
+   Public custom properties (all optional; unset, chips have no border and no shadow):
+     --brais-chip-border-width   (0px)    --brais-chip-border-color   (transparent)
+     --brais-chip-shadow         (none)
+   --bold is a preset of these properties: the "sticker" look. */
+.brais-chip {
+  display: inline-flex; align-items: center; gap: var(--brais-space-1); padding: var(--brais-space-1) var(--brais-space-3);
+  border: var(--brais-chip-border-width, 0px) solid var(--brais-chip-border-color, transparent); border-radius: var(--brais-radius-pill);
+  background: var(--brais-color-bg-brand-subtle); color: var(--brais-color-text-link); box-shadow: var(--brais-chip-shadow, none);
+  font: 700 .8125rem/1.4 var(--brais-font-body);
+}
+.brais-chip--accent { background: var(--brais-color-bg-accent); color: var(--brais-color-text-on-accent); }
+.brais-chip--night { background: var(--brais-color-text-primary); color: var(--brais-color-bg-page); }
+.brais-chip--surface { background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary); }
+.brais-chip--brand { background: var(--brais-color-bg-brand); color: var(--brais-color-text-on-brand); }
+.brais-chip--success { background: var(--brais-color-status-success-bg); color: var(--brais-color-status-success); }
+.brais-chip--warning { background: var(--brais-color-status-warning-bg); color: var(--brais-color-status-warning); }
+.brais-chip--error { background: var(--brais-color-status-error-bg); color: var(--brais-color-status-error); }
+
+/* Bold ("sticker"): night border, small hard shadow, a little larger */
+.brais-chip--bold {
+  --brais-chip-border-width: var(--brais-border-width-lg);
+  --brais-chip-border-color: var(--brais-color-text-primary);
+  --brais-chip-shadow: var(--brais-shadow-hard-xs);
+  gap: var(--brais-space-2); padding: 7px 14px; font-size: .875rem; line-height: 1.2;
+}

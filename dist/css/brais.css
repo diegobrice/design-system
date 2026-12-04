@@ -71,10 +71,14 @@
   --brais-color-red-800: #7F2424;
   --brais-color-red-900: #5E1E1C;
   --brais-color-red-950: #3D1412;
+  /* Color · external: other brands' colors, NOT part of the Brais palette */
+  --brais-color-external-whatsapp: #25D366;
+  --brais-color-external-whatsapp-bubble: #D9FDD3;
 
   /* Typography */
   --brais-font-heading: "Bricolage Grotesque", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --brais-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --brais-font-size-display-xl: clamp(3.25rem, 1.282rem + 8.398vw, 8rem);
   --brais-font-size-display: clamp(2.75rem, 1.818rem + 3.978vw, 5rem);
   --brais-font-size-h1: clamp(2.25rem, 1.732rem + 2.21vw, 3.5rem);
   --brais-font-size-h2: clamp(1.75rem, 1.439rem + 1.326vw, 2.5rem);
@@ -87,6 +91,10 @@
   --brais-font-size-small: 0.875rem;
   --brais-font-size-label: clamp(0.75rem, 0.7241rem + 0.1105vw, 0.8125rem);
   --brais-font-size-button: 1rem;
+  /* Font widths (Bricolage Grotesque wdth axis): use with font-stretch */
+  --brais-font-width-condensed: 78%;
+  --brais-font-width-compact: 85%;
+  --brais-font-width-normal: 100%;
 
   /* Spacing (4 px base) */
   --brais-space-1: 0.25rem; /* 4px */
@@ -110,6 +118,13 @@
   --brais-radius-xl: 32px;
   --brais-radius-pill: 999px;
 
+  /* Border widths */
+  --brais-border-width-hairline: 1px;
+  --brais-border-width-sm: 1.5px;
+  --brais-border-width-md: 2px;
+  --brais-border-width-lg: 2.5px;
+  --brais-border-width-xl: 3px;
+
   /* Control heights (buttons, fields) */
   --brais-control-height-sm: 40px;
   --brais-control-height-md: 48px;
@@ -130,7 +145,12 @@
   /* Shadows */
   --brais-shadow-soft: 0 1px 2px rgb(var(--brais-shadow-rgb) / .06), 0 4px 14px rgb(var(--brais-shadow-rgb) / .06);
   --brais-shadow-medium: 0 12px 32px rgb(var(--brais-shadow-rgb) / .12);
-  --brais-shadow-hard: 0 6px 0 var(--brais-color-shadow-hard);
+  --brais-shadow-hard-xs: 0 3px 0 var(--brais-color-shadow-hard);
+  --brais-shadow-hard-sm: 0 4px 0 var(--brais-color-shadow-hard);
+  --brais-shadow-hard-md: 0 5px 0 var(--brais-color-shadow-hard);
+  --brais-shadow-hard-lg: 0 6px 0 var(--brais-color-shadow-hard);
+  --brais-shadow-hard-xl: 0 8px 0 var(--brais-color-shadow-hard);
+  --brais-shadow-hard: var(--brais-shadow-hard-lg);
 }
 
 /* Semantic · light mode (default) */
@@ -141,6 +161,7 @@
   --brais-color-bg-brand: var(--brais-color-blue-600);
   --brais-color-bg-accent: var(--brais-color-yellow-400);
   --brais-color-bg-brand-subtle: var(--brais-color-blue-100);
+  --brais-color-bg-accent-subtle: var(--brais-color-yellow-100);
   --brais-color-text-primary: var(--brais-color-mist-950);
   --brais-color-text-secondary: var(--brais-color-mist-700);
   --brais-color-text-muted: var(--brais-color-mist-600);
@@ -177,6 +198,7 @@
   --brais-color-bg-brand: var(--brais-color-blue-600);
   --brais-color-bg-accent: var(--brais-color-yellow-400);
   --brais-color-bg-brand-subtle: var(--brais-color-blue-950);
+  --brais-color-bg-accent-subtle: var(--brais-color-yellow-950);
   --brais-color-text-primary: var(--brais-color-mist-50);
   --brais-color-text-secondary: var(--brais-color-mist-300);
   --brais-color-text-muted: var(--brais-color-mist-400);
@@ -214,6 +236,7 @@
     --brais-color-bg-brand: var(--brais-color-blue-600);
     --brais-color-bg-accent: var(--brais-color-yellow-400);
     --brais-color-bg-brand-subtle: var(--brais-color-blue-950);
+    --brais-color-bg-accent-subtle: var(--brais-color-yellow-950);
     --brais-color-text-primary: var(--brais-color-mist-50);
     --brais-color-text-secondary: var(--brais-color-mist-300);
     --brais-color-text-muted: var(--brais-color-mist-400);
@@ -244,6 +267,7 @@
 }
 
 /* Text styles */
+.brais-text-display-xl { font-family: var(--brais-font-heading); font-size: var(--brais-font-size-display-xl); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; font-stretch: var(--brais-font-width-condensed); }
 .brais-text-display { font-family: var(--brais-font-heading); font-size: var(--brais-font-size-display); font-weight: 800; line-height: 1.0; letter-spacing: -0.045em; }
 .brais-text-h1 { font-family: var(--brais-font-heading); font-size: var(--brais-font-size-h1); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; }
 .brais-text-h2 { font-family: var(--brais-font-heading); font-size: var(--brais-font-size-h2); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
@@ -258,7 +282,7 @@
 .brais-text-button { font-family: var(--brais-font-body); font-size: var(--brais-font-size-button); font-weight: 700; line-height: 1.0; letter-spacing: 0.005em; }
 
 /* ==========================================================================
-   Brais · Base components
+   Brais · Components. Built from src/components/: edit there, not here.
    They only use semantic tokens, so they work in light and dark mode as is.
    Prefixed "brais-" so they never clash with other styles.
    ========================================================================== */
@@ -283,37 +307,72 @@
   :root:not([data-theme="light"]) .brais-dark-only { display: revert !important; }
   :root:not([data-theme="light"]) .brais-light-only { display: none !important; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .brais-base *, .brais-base *::before, .brais-base *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons ----------
+   Public custom properties. All optional: unset, the button looks as before. Set them on :root,
+   on a container or on your own class; they reach every variant except --text and disabled.
+     --brais-button-border-width    border width                    (2px)
+     --brais-button-border-color    border color                    (depends on the variant)
+     --brais-button-shadow          box-shadow at rest              (--brais-shadow-hard; --sm: hard-sm; --secondary: none)
+     --brais-button-shadow-hover    box-shadow on hover             (the rest shadow)
+     --brais-button-lift            how far it rises on hover       (0px)
+     --brais-button-shadow-active   box-shadow while pressed        (0 2px 0, shadow color)
+     --brais-button-press           how far it sinks when pressed   (4px)
+   --bold is a preset of these properties. */
 .brais-button {
   --_bg: var(--brais-color-action-primary); --_bg-hover: var(--brais-color-action-primary-hover); --_ink: var(--brais-color-action-text);
-  --_border: transparent; --_shadow: var(--brais-shadow-hard);
+  --_border: transparent; --_shadow: var(--brais-shadow-hard); --_shadow-active: 0 2px 0 var(--brais-color-shadow-hard);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--brais-space-2);
   min-height: var(--brais-control-height-md); padding: 0 var(--brais-space-6);
-  border: 2px solid var(--_border); border-radius: var(--brais-radius-pill);
+  border: var(--brais-button-border-width, var(--brais-border-width-md)) solid var(--brais-button-border-color, var(--_border)); border-radius: var(--brais-radius-pill);
   background: var(--_bg); color: var(--_ink);
   font: 700 var(--brais-font-size-button)/1 var(--brais-font-body); letter-spacing: .005em; text-decoration: none; white-space: nowrap;
-  box-shadow: var(--_shadow); cursor: pointer; user-select: none;
+  box-shadow: var(--brais-button-shadow, var(--_shadow)); cursor: pointer; user-select: none;
   transition: background-color var(--brais-duration-fast) var(--brais-ease-out), transform var(--brais-duration-fast) var(--brais-ease-out), box-shadow var(--brais-duration-fast) var(--brais-ease-out);
 }
-.brais-button:hover { background: var(--_bg-hover); color: var(--_ink); }
-.brais-button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--brais-color-shadow-hard); }
+.brais-button:hover { background: var(--_bg-hover); color: var(--_ink); transform: translateY(calc(-1 * var(--brais-button-lift, 0px))); box-shadow: var(--brais-button-shadow-hover, var(--brais-button-shadow, var(--_shadow))); }
+.brais-button:active { transform: translateY(var(--brais-button-press, 4px)); box-shadow: var(--brais-button-shadow-active, var(--_shadow-active)); }
 .brais-button:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 3px; }
 .brais-button .brais-icon { width: 1.35em; height: 1.35em; margin-inline-start: -.2em; }
 
-.brais-button--secondary { --_bg: transparent; --_bg-hover: var(--brais-color-bg-brand-subtle); --_ink: var(--brais-color-text-primary); --_border: var(--brais-color-border-brand); --_shadow: none; }
-.brais-button--secondary:active { box-shadow: none; }
+.brais-button--secondary { --_bg: transparent; --_bg-hover: var(--brais-color-bg-brand-subtle); --_ink: var(--brais-color-text-primary); --_border: var(--brais-color-border-brand); --_shadow: none; --_shadow-active: none; }
 .brais-button--accent { --_bg: var(--brais-color-bg-accent); --_bg-hover: var(--brais-color-yellow-300); --_ink: var(--brais-color-text-on-accent); }
-.brais-button--text { --_bg: transparent; --_bg-hover: var(--brais-color-bg-brand-subtle); --_ink: var(--brais-color-text-link); --_shadow: none; padding-inline: var(--brais-space-4); }
-.brais-button--text:active { box-shadow: none; }
-.brais-button--sm { min-height: var(--brais-control-height-sm); padding-inline: var(--brais-space-4); font-size: .875rem; --_shadow: 0 4px 0 var(--brais-color-shadow-hard); }
+/* White: for blue, yellow or night brand blocks. Stays white in dark mode */
+.brais-button--white { --_bg: var(--brais-color-white); --_bg-hover: var(--brais-color-blue-50); --_ink: var(--brais-color-mist-950); }
+.brais-button--text { --_bg: transparent; --_bg-hover: var(--brais-color-bg-brand-subtle); --_ink: var(--brais-color-text-link); padding-inline: var(--brais-space-4); }
+.brais-button--sm { min-height: var(--brais-control-height-sm); padding-inline: var(--brais-space-4); font-size: .875rem; --_shadow: var(--brais-shadow-hard-sm); }
 .brais-button--lg { min-height: var(--brais-control-height-lg); padding-inline: var(--brais-space-8); font-size: 1.125rem; }
 .brais-button--block { width: 100%; }
 .brais-button--icon { padding: 0; width: var(--brais-control-height-md); }
-.brais-button[disabled], .brais-button[aria-disabled="true"] { --_bg: var(--brais-color-bg-surface-alt); --_bg-hover: var(--brais-color-bg-surface-alt); --_ink: var(--brais-color-text-muted); --_border: var(--brais-color-border-subtle); --_shadow: none; cursor: not-allowed; transform: none; }
+
+/* Bold: the brais.pe look. Night border, deeper hard shadow, rises on hover */
+.brais-button--bold {
+  --brais-button-border-width: var(--brais-border-width-xl);
+  --brais-button-border-color: var(--brais-color-text-primary);
+  --brais-button-shadow: var(--brais-shadow-hard-md);
+  --brais-button-shadow-hover: var(--brais-shadow-hard-xl);
+  --brais-button-lift: 3px;
+  --brais-button-shadow-active: 0 1px 0 var(--brais-color-shadow-hard);
+}
+.brais-button--bold.brais-button--sm { --brais-button-shadow: var(--brais-shadow-hard-sm); }
+
+/* Text buttons and disabled buttons never take a shadow or move, whatever the public properties say */
+.brais-button.brais-button--text { --brais-button-border-color: transparent; --brais-button-shadow: none; --brais-button-shadow-hover: none; --brais-button-shadow-active: none; --brais-button-lift: 0px; }
+.brais-button[disabled], .brais-button[aria-disabled="true"] {
+  --_bg: var(--brais-color-bg-surface-alt); --_bg-hover: var(--brais-color-bg-surface-alt); --_ink: var(--brais-color-text-muted);
+  --brais-button-border-color: var(--brais-color-border-subtle); --brais-button-shadow: none; --brais-button-shadow-hover: none; --brais-button-shadow-active: none; --brais-button-lift: 0px; --brais-button-press: 0px;
+  cursor: not-allowed; transform: none;
+}
 .brais-button[aria-busy="true"] { cursor: progress; }
 .brais-button[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: brais-spin .8s linear infinite; }
 @keyframes brais-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brais-button:hover, .brais-button:active { transform: none; }
+}
 
 /* ---------- Forms ---------- */
 .brais-field { display: grid; gap: var(--brais-space-2); }
@@ -323,7 +382,7 @@
 .brais-input {
   width: 100%; min-height: var(--brais-control-height-md); padding: var(--brais-space-3) var(--brais-space-4);
   background: var(--brais-color-bg-surface-alt); color: var(--brais-color-text-primary);
-  border: 1.5px solid var(--brais-color-border-strong); border-radius: var(--brais-radius-md);
+  border: var(--brais-border-width-sm) solid var(--brais-color-border-strong); border-radius: var(--brais-radius-md);
   font: 400 1rem/1.4 var(--brais-font-body);
   transition: border-color var(--brais-duration-fast), box-shadow var(--brais-duration-fast), background-color var(--brais-duration-fast);
 }
@@ -341,13 +400,13 @@ select.brais-input { appearance: none; padding-right: var(--brais-space-10); cur
 .brais-field--success .brais-hint { color: var(--brais-color-status-success); font-weight: 700; }
 .brais-input:disabled { opacity: .6; cursor: not-allowed; }
 .brais-prefix { display: flex; align-items: stretch; }
-.brais-prefix > span { display: grid; place-items: center; padding-inline: var(--brais-space-4); background: var(--brais-color-bg-brand-subtle); color: var(--brais-color-text-primary); border: 1.5px solid var(--brais-color-border-strong); border-right: 0; border-radius: var(--brais-radius-md) 0 0 var(--brais-radius-md); font-weight: 700; font-size: .9375rem; }
+.brais-prefix > span { display: grid; place-items: center; padding-inline: var(--brais-space-4); background: var(--brais-color-bg-brand-subtle); color: var(--brais-color-text-primary); border: var(--brais-border-width-sm) solid var(--brais-color-border-strong); border-right: 0; border-radius: var(--brais-radius-md) 0 0 var(--brais-radius-md); font-weight: 700; font-size: .9375rem; }
 .brais-prefix > .brais-input { border-radius: 0 var(--brais-radius-md) var(--brais-radius-md) 0; }
 
 .brais-option { display: flex; gap: var(--brais-space-3); align-items: flex-start; cursor: pointer; font-size: 1rem; line-height: 1.4; padding-block: var(--brais-space-1); }
 .brais-option input {
   appearance: none; flex: none; width: 24px; height: 24px; margin: 0; display: grid; place-items: center;
-  border: 2px solid var(--brais-color-border-strong); border-radius: var(--brais-radius-xs); background: var(--brais-color-bg-surface); cursor: pointer;
+  border: var(--brais-border-width-md) solid var(--brais-color-border-strong); border-radius: var(--brais-radius-xs); background: var(--brais-color-bg-surface); cursor: pointer;
   transition: background-color var(--brais-duration-fast), border-color var(--brais-duration-fast);
 }
 .brais-option input[type="radio"] { border-radius: 50%; }
@@ -356,17 +415,39 @@ select.brais-input { appearance: none; padding-right: var(--brais-space-10); cur
 .brais-option input[type="radio"]:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brais-color-action-text); }
 .brais-option input:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 2px; }
 
-/* ---------- Chips, eyebrows and alerts ---------- */
-.brais-chip { display: inline-flex; align-items: center; gap: var(--brais-space-1); padding: var(--brais-space-1) var(--brais-space-3); border-radius: var(--brais-radius-pill); background: var(--brais-color-bg-brand-subtle); color: var(--brais-color-text-link); font: 700 .8125rem/1.4 var(--brais-font-body); }
+/* ---------- Chips ----------
+   Public custom properties (all optional; unset, chips have no border and no shadow):
+     --brais-chip-border-width   (0px)    --brais-chip-border-color   (transparent)
+     --brais-chip-shadow         (none)
+   --bold is a preset of these properties: the "sticker" look. */
+.brais-chip {
+  display: inline-flex; align-items: center; gap: var(--brais-space-1); padding: var(--brais-space-1) var(--brais-space-3);
+  border: var(--brais-chip-border-width, 0px) solid var(--brais-chip-border-color, transparent); border-radius: var(--brais-radius-pill);
+  background: var(--brais-color-bg-brand-subtle); color: var(--brais-color-text-link); box-shadow: var(--brais-chip-shadow, none);
+  font: 700 .8125rem/1.4 var(--brais-font-body);
+}
 .brais-chip--accent { background: var(--brais-color-bg-accent); color: var(--brais-color-text-on-accent); }
 .brais-chip--night { background: var(--brais-color-text-primary); color: var(--brais-color-bg-page); }
+.brais-chip--surface { background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary); }
+.brais-chip--brand { background: var(--brais-color-bg-brand); color: var(--brais-color-text-on-brand); }
 .brais-chip--success { background: var(--brais-color-status-success-bg); color: var(--brais-color-status-success); }
 .brais-chip--warning { background: var(--brais-color-status-warning-bg); color: var(--brais-color-status-warning); }
 .brais-chip--error { background: var(--brais-color-status-error-bg); color: var(--brais-color-status-error); }
+
+/* Bold ("sticker"): night border, small hard shadow, a little larger */
+.brais-chip--bold {
+  --brais-chip-border-width: var(--brais-border-width-lg);
+  --brais-chip-border-color: var(--brais-color-text-primary);
+  --brais-chip-shadow: var(--brais-shadow-hard-xs);
+  gap: var(--brais-space-2); padding: 7px 14px; font-size: .875rem; line-height: 1.2;
+}
+
+/* ---------- Eyebrow ---------- */
 .brais-eyebrow { font: 700 var(--brais-font-size-label)/1.2 var(--brais-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brais-color-text-link); margin: 0; }
 
+/* ---------- Alert ---------- */
 /* Alert · "featured" style: surface, dark border and hard shadow; icon in a box with the status background */
-.brais-alert { --_tone: var(--brais-color-status-info); --_tint: var(--brais-color-status-info-bg); display: flex; gap: var(--brais-space-3); align-items: flex-start; padding: var(--brais-space-4); background: var(--brais-color-bg-surface); border: 2px solid var(--brais-color-text-primary); border-radius: var(--brais-radius-md); box-shadow: 0 4px 0 var(--brais-color-shadow-hard); font-size: .9375rem; line-height: 1.5; color: var(--brais-color-text-primary); }
+.brais-alert { --_tone: var(--brais-color-status-info); --_tint: var(--brais-color-status-info-bg); display: flex; gap: var(--brais-space-3); align-items: flex-start; padding: var(--brais-space-4); background: var(--brais-color-bg-surface); border: var(--brais-border-width-md) solid var(--brais-color-text-primary); border-radius: var(--brais-radius-md); box-shadow: var(--brais-shadow-hard-sm); font-size: .9375rem; line-height: 1.5; color: var(--brais-color-text-primary); }
 .brais-alert > div { align-self: center; }
 .brais-alert strong { display: block; color: var(--_tone); }
 .brais-alert .brais-icon { box-sizing: border-box; width: 44px; height: 44px; padding: 8px; border-radius: var(--brais-radius-sm); background: var(--_tint); color: var(--_tone); --brais-icon-accent: var(--brais-color-bg-accent); }
@@ -375,40 +456,75 @@ select.brais-input { appearance: none; padding-right: var(--brais-space-10); cur
 .brais-alert--error { --_tone: var(--brais-color-status-error); --_tint: var(--brais-color-status-error-bg); }
 .brais-alert--info { --_tone: var(--brais-color-status-info); --_tint: var(--brais-color-status-info-bg); }
 
+/* ---------- Notification ---------- */
 /* Notification: floating card with a hard shadow. Sits on top of photos, mockups or the hero */
-.brais-notification { display: inline-flex; align-items: center; gap: var(--brais-space-3); padding: var(--brais-space-3) var(--brais-space-5) var(--brais-space-3) var(--brais-space-3); background: var(--brais-color-bg-surface); border: 2px solid var(--brais-color-text-primary); border-radius: var(--brais-radius-lg); box-shadow: 0 4px 0 var(--brais-color-shadow-hard); color: var(--brais-color-text-primary); line-height: 1.3; }
+.brais-notification { display: inline-flex; align-items: center; gap: var(--brais-space-3); padding: var(--brais-space-3) var(--brais-space-5) var(--brais-space-3) var(--brais-space-3); background: var(--brais-color-bg-surface); border: var(--brais-border-width-md) solid var(--brais-color-text-primary); border-radius: var(--brais-radius-lg); box-shadow: var(--brais-shadow-hard-sm); color: var(--brais-color-text-primary); line-height: 1.3; }
 .brais-notification .brais-icon { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 8px; border-radius: var(--brais-radius-sm); background: var(--brais-color-blue-600); color: #fff; --brais-icon-accent: var(--brais-color-yellow-400); }
 .brais-notification strong { display: block; font-weight: 700; }
 .brais-notification small { display: block; color: var(--brais-color-text-secondary); font-size: .875rem; }
 
+/* ---------- Pattern backgrounds ---------- */
 /* Icon-pattern backgrounds. The SVGs ship in dist/elements/patterns/. Always put a solid block on top */
 .brais-pattern-bg { background: var(--brais-color-blue-600) url("../elements/patterns/pattern-blue.svg") center / 540px auto; }
 .brais-pattern-bg--mist { background: var(--brais-color-mist-100) url("../elements/patterns/pattern-mist.svg") center / 540px auto; }
 .brais-pattern-bg--night { background: var(--brais-color-mist-950) url("../elements/patterns/pattern-night.svg") center / 540px auto; }
 
-/* ---------- Cards ---------- */
-.brais-card { container-type: inline-size; position: relative; display: flex; flex-direction: column; gap: var(--brais-space-3); padding: var(--brais-space-6); background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary); border: 1px solid var(--brais-color-border-subtle); border-radius: var(--brais-radius-lg); box-shadow: var(--brais-shadow-soft); }
+/* ---------- Cards ----------
+   Public custom properties. All optional: unset, cards look as before. They override every
+   variant (--featured, --brand), so a page can restyle all its cards at once.
+     --brais-card-border-width    (1px; --featured: 2px)
+     --brais-card-border-color    (border-subtle; --featured: text-primary; --brand: transparent)
+     --brais-card-radius          (--brais-radius-lg)
+     --brais-card-shadow          (shadow-soft; --featured: shadow-hard-xl)
+     --brais-card-shadow-hover    (shadow-medium; only on link cards, <a class="brais-card">)
+     --brais-card-lift            (4px; how far a link card rises on hover)
+   --bold is a preset of these properties. */
+.brais-card {
+  --_border-width: var(--brais-border-width-hairline); --_border-color: var(--brais-color-border-subtle); --_shadow: var(--brais-shadow-soft);
+  container-type: inline-size; position: relative; display: flex; flex-direction: column; gap: var(--brais-space-3); padding: var(--brais-space-6);
+  background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary);
+  border: var(--brais-card-border-width, var(--_border-width)) solid var(--brais-card-border-color, var(--_border-color));
+  border-radius: var(--brais-card-radius, var(--brais-radius-lg)); box-shadow: var(--brais-card-shadow, var(--_shadow));
+}
 .brais-card h3, .brais-card h4 { margin: 0; padding: 0; font: 700 clamp(1.25rem, 9cqi, 1.75rem)/1.2 var(--brais-font-heading); letter-spacing: -.015em; color: var(--brais-color-text-primary); }
 .brais-card p { margin: 0; color: var(--brais-color-text-secondary); font-size: 1rem; line-height: 1.55; }
 .brais-card__icon { width: 64px; height: 64px; border-radius: var(--brais-radius-md); background: var(--brais-color-bg-brand-subtle); display: grid; place-items: center; }
 .brais-card__icon svg { width: 40px; height: 40px; }
 .brais-card__footer { margin-top: auto; padding-top: var(--brais-space-2); display: flex; gap: var(--brais-space-3); flex-wrap: wrap; align-items: center; }
 a.brais-card { text-decoration: none; transition: transform var(--brais-duration-medium) var(--brais-ease-out), box-shadow var(--brais-duration-medium) var(--brais-ease-out); }
-a.brais-card:hover { transform: translateY(-4px); box-shadow: var(--brais-shadow-medium); }
+a.brais-card:hover { transform: translateY(calc(-1 * var(--brais-card-lift, 4px))); box-shadow: var(--brais-card-shadow-hover, var(--brais-shadow-medium)); }
 a.brais-card:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 3px; }
-.brais-card--featured { border: 2px solid var(--brais-color-text-primary); box-shadow: 0 8px 0 var(--brais-color-shadow-hard); }
-.brais-card--brand { background: var(--brais-color-bg-brand); color: var(--brais-color-text-on-brand); border-color: transparent; }
+.brais-card--featured { --_border-width: var(--brais-border-width-md); --_border-color: var(--brais-color-text-primary); --_shadow: var(--brais-shadow-hard-xl); }
+.brais-card--brand { background: var(--brais-color-bg-brand); color: var(--brais-color-text-on-brand); --_border-color: transparent; }
 .brais-card--brand h3, .brais-card--brand h4, .brais-card--brand p { color: var(--brais-color-text-on-brand); }
 .brais-card__spark { position: absolute; top: -18px; right: -14px; width: 48px; height: 48px; }
+
+/* Bold: thick night border and a deep hard shadow. As a link it rises and the shadow grows with it */
+.brais-card--bold {
+  --brais-card-border-width: var(--brais-border-width-xl);
+  --brais-card-border-color: var(--brais-color-text-primary);
+  --brais-card-shadow: var(--brais-shadow-hard-xl);
+  --brais-card-lift: 6px;
+  --brais-card-shadow-hover: 0 14px 0 var(--brais-color-shadow-hard);
+}
+
+/* Price: big number for plan cards */
 .brais-price { font: 800 clamp(2.25rem, 16cqi, 4rem)/1 var(--brais-font-heading); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--brais-color-text-primary); }
 .brais-price small { font: 500 1rem/1 var(--brais-font-body); letter-spacing: 0; color: var(--brais-color-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  a.brais-card:hover { transform: none; }
+}
+
+/* ---------- Checklist ---------- */
 .brais-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--brais-space-2); }
 .brais-checklist li { display: flex; gap: var(--brais-space-2); align-items: flex-start; font-size: .9688rem; line-height: 1.45; color: var(--brais-color-text-primary); }
 .brais-checklist li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--brais-color-bg-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.6L14 7.5' fill='none' stroke='%230A1433' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 
+/* ---------- Testimonial (with avatar) ---------- */
 .brais-testimonial { display: grid; gap: var(--brais-space-4); }
-.brais-testimonial__bubble { position: relative; background: var(--brais-color-bg-surface); border: 2px solid var(--brais-color-text-primary); border-radius: var(--brais-radius-lg); padding: var(--brais-space-6); margin-bottom: 18px; font: 700 1.1875rem/1.4 var(--brais-font-heading); letter-spacing: -.01em; color: var(--brais-color-text-primary); }
-.brais-testimonial__bubble::after { content: ""; position: absolute; left: 24px; bottom: -20px; width: 22px; height: 20px; background: var(--brais-color-bg-surface); border-left: 2px solid var(--brais-color-text-primary); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.brais-testimonial__bubble { position: relative; background: var(--brais-color-bg-surface); border: var(--brais-border-width-md) solid var(--brais-color-text-primary); border-radius: var(--brais-radius-lg); padding: var(--brais-space-6); margin-bottom: 18px; font: 700 1.1875rem/1.4 var(--brais-font-heading); letter-spacing: -.01em; color: var(--brais-color-text-primary); }
+.brais-testimonial__bubble::after { content: ""; position: absolute; left: 24px; bottom: -20px; width: 22px; height: 20px; background: var(--brais-color-bg-surface); border-left: var(--brais-border-width-md) solid var(--brais-color-text-primary); clip-path: polygon(0 0, 100% 0, 0 100%); }
 .brais-testimonial__bubble::before { content: ""; position: absolute; left: 22px; bottom: -24px; width: 26px; height: 24px; background: var(--brais-color-text-primary); clip-path: polygon(0 0, 100% 0, 8% 100%, 0 100%); }
 .brais-testimonial__author { display: flex; gap: var(--brais-space-3); align-items: center; font-size: .9375rem; line-height: 1.35; }
 .brais-testimonial__author b { display: block; color: var(--brais-color-text-primary); }
@@ -417,7 +533,7 @@ a.brais-card:focus-visible { outline: 3px solid var(--brais-color-border-focus);
 
 /* ---------- Navigation (container queries: adapts to the width it is placed in) ---------- */
 .brais-nav-zone { container-type: inline-size; }
-.brais-nav { position: relative; display: flex; align-items: center; gap: var(--brais-space-6); min-height: 72px; padding: var(--brais-space-3) var(--brais-gutter); background: var(--brais-color-bg-surface); border-bottom: 1px solid var(--brais-color-border-subtle); }
+.brais-nav { position: relative; display: flex; align-items: center; gap: var(--brais-space-6); min-height: 72px; padding: var(--brais-space-3) var(--brais-gutter); background: var(--brais-color-bg-surface); border-bottom: var(--brais-border-width-hairline) solid var(--brais-color-border-subtle); }
 .brais-nav__logo { display: flex; align-items: center; flex: none; }
 .brais-nav__logo img { height: 34px; width: auto; display: block; }
 .brais-nav__links { display: flex; gap: var(--brais-space-1); margin: 0 0 0 auto; padding: 0; list-style: none; }
@@ -425,13 +541,13 @@ a.brais-card:focus-visible { outline: 3px solid var(--brais-color-border-focus);
 .brais-nav__links a:hover { color: var(--brais-color-text-primary); background: var(--brais-color-bg-surface-alt); }
 .brais-nav__links a[aria-current="page"] { color: var(--brais-color-text-link); background: var(--brais-color-bg-brand-subtle); }
 .brais-nav__links a:focus-visible, .brais-nav__menu:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 2px; }
-.brais-nav__menu { display: none; margin-left: auto; width: 48px; height: 48px; border-radius: var(--brais-radius-md); border: 1.5px solid var(--brais-color-border-subtle); background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary); cursor: pointer; place-items: center; }
+.brais-nav__menu { display: none; margin-left: auto; width: 48px; height: 48px; border-radius: var(--brais-radius-md); border: var(--brais-border-width-sm) solid var(--brais-color-border-subtle); background: var(--brais-color-bg-surface); color: var(--brais-color-text-primary); cursor: pointer; place-items: center; }
 .brais-nav__menu svg { width: 24px; height: 24px; }
 @container (max-width: 760px) {
   .brais-nav { gap: var(--brais-space-3); }
   .brais-nav__menu { display: grid; }
   .brais-nav__cta { display: none; }
-  .brais-nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 10; flex-direction: column; gap: 0; margin: 0; padding: var(--brais-space-3) var(--brais-gutter) var(--brais-space-5); background: var(--brais-color-bg-surface); border-bottom: 1px solid var(--brais-color-border-subtle); box-shadow: var(--brais-shadow-medium); }
+  .brais-nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 10; flex-direction: column; gap: 0; margin: 0; padding: var(--brais-space-3) var(--brais-gutter) var(--brais-space-5); background: var(--brais-color-bg-surface); border-bottom: var(--brais-border-width-hairline) solid var(--brais-color-border-subtle); box-shadow: var(--brais-shadow-medium); }
   .brais-nav[data-open="true"] .brais-nav__links { display: flex; }
   .brais-nav__links a { padding: var(--brais-space-3) var(--brais-space-4); font-size: 1.0625rem; }
   .brais-nav__links .brais-nav__cta-mobile { display: block; margin-top: var(--brais-space-3); }
@@ -459,21 +575,53 @@ a.brais-card:focus-visible { outline: 3px solid var(--brais-color-border-focus);
   .brais-hero__actions .brais-button { flex: 1 1 100%; }
 }
 
-/* ---------- FAQ ---------- */
+/* ---------- FAQ ----------
+   Public custom properties (all optional; unset, the FAQ looks as before):
+     --brais-faq-border-width   (1px)                 --brais-faq-border-color   (border-subtle)
+     --brais-faq-radius         (--brais-radius-md)
+     --brais-faq-bg             (bg-surface)          --brais-faq-bg-open        (the closed background)
+     --brais-faq-shadow-open    (none)
+   --bold is a preset of these properties, plus a yellow toggle. */
 .brais-faq { display: grid; gap: var(--brais-space-3); }
-.brais-faq details { background: var(--brais-color-bg-surface); border: 1px solid var(--brais-color-border-subtle); border-radius: var(--brais-radius-md); }
-.brais-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--brais-space-4); align-items: center; padding: var(--brais-space-4) var(--brais-space-5); font: 700 var(--brais-font-size-h4)/1.3 var(--brais-font-heading); letter-spacing: -.01em; color: var(--brais-color-text-primary); border-radius: var(--brais-radius-md); }
+.brais-faq details {
+  background: var(--brais-faq-bg, var(--brais-color-bg-surface));
+  border: var(--brais-faq-border-width, var(--brais-border-width-hairline)) solid var(--brais-faq-border-color, var(--brais-color-border-subtle));
+  border-radius: var(--brais-faq-radius, var(--brais-radius-md));
+  transition: background-color var(--brais-duration-medium) var(--brais-ease-out), box-shadow var(--brais-duration-medium) var(--brais-ease-out);
+}
+.brais-faq details[open] { background: var(--brais-faq-bg-open, var(--brais-faq-bg, var(--brais-color-bg-surface))); box-shadow: var(--brais-faq-shadow-open, none); }
+.brais-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--brais-space-4); align-items: center; padding: var(--brais-space-4) var(--brais-space-5); font: 700 var(--brais-font-size-h4)/1.3 var(--brais-font-heading); letter-spacing: -.01em; color: var(--brais-color-text-primary); border-radius: var(--brais-faq-radius, var(--brais-radius-md)); }
 .brais-faq summary::-webkit-details-marker { display: none; }
 .brais-faq summary::after { content: ""; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--brais-color-bg-brand-subtle) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 10v12M10 16h12' stroke='%231F3BFF' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; transition: transform var(--brais-duration-medium) var(--brais-ease-out); }
 .brais-faq details[open] summary::after { transform: rotate(45deg); }
 .brais-faq summary:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 2px; }
 .brais-faq details > div { padding: 0 var(--brais-space-5) var(--brais-space-5); color: var(--brais-color-text-secondary); font-size: 1rem; line-height: 1.6; }
 
-/* ---------- Floating WhatsApp button ---------- */
+/* Bold: thick night border, soft yellow when open, yellow toggle with a night plus sign */
+.brais-faq--bold {
+  --brais-faq-border-width: var(--brais-border-width-xl);
+  --brais-faq-border-color: var(--brais-color-text-primary);
+  --brais-faq-radius: var(--brais-radius-lg);
+  --brais-faq-bg: var(--brais-color-bg-surface-alt);
+  --brais-faq-bg-open: var(--brais-color-bg-accent-subtle);
+  --brais-faq-shadow-open: var(--brais-shadow-hard-md);
+}
+.brais-faq--bold summary::after {
+  box-sizing: border-box; width: 36px; height: 36px; border: var(--brais-border-width-lg) solid var(--brais-color-text-primary);
+  background-color: var(--brais-color-bg-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 10v12M10 16h12' stroke='%230A1433' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  transition: transform var(--brais-duration-slow) var(--brais-ease-bounce), background-color var(--brais-duration-medium);
+}
+.brais-faq--bold details[open] summary::after { background-color: var(--brais-color-white); }
+
+/* ---------- Floating button (WhatsApp) ---------- */
 .brais-floating { position: fixed; right: var(--brais-space-5); bottom: var(--brais-space-5); z-index: 50; display: inline-flex; align-items: center; gap: var(--brais-space-2); min-height: 56px; padding: 0 var(--brais-space-5) 0 var(--brais-space-4); border-radius: var(--brais-radius-pill); background: var(--brais-color-action-primary); color: var(--brais-color-action-text); font: 700 1rem/1 var(--brais-font-body); text-decoration: none; box-shadow: var(--brais-shadow-hard), var(--brais-shadow-medium); }
 .brais-floating:hover { background: var(--brais-color-action-primary-hover); color: var(--brais-color-action-text); }
 .brais-floating:focus-visible { outline: 3px solid var(--brais-color-border-focus); outline-offset: 3px; }
 .brais-floating svg { width: 30px; height: 30px; }
+/* In WhatsApp green (an external color, only for WhatsApp links) with night text and a night border */
+.brais-floating--whatsapp { background: var(--brais-color-external-whatsapp); color: var(--brais-color-text-on-accent); border: var(--brais-border-width-xl) solid var(--brais-color-mist-950); --brais-icon-accent: var(--brais-color-white); }
+.brais-floating--whatsapp:hover { background: var(--brais-color-external-whatsapp); color: var(--brais-color-text-on-accent); filter: brightness(1.06); }
 
 /* ---------- Footer ---------- */
 .brais-footer { background: var(--brais-color-mist-950); color: var(--brais-color-mist-300); padding: var(--brais-space-12) var(--brais-gutter) var(--brais-space-8); display: grid; gap: var(--brais-space-8); font-size: .9375rem; }
@@ -486,10 +634,4 @@ a.brais-card:focus-visible { outline: 3px solid var(--brais-color-border-focus);
 .brais-footer a { color: var(--brais-color-white); text-decoration: none; }
 .brais-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .brais-footer a:focus-visible { outline: 3px solid var(--brais-color-yellow-400); outline-offset: 2px; border-radius: 4px; }
-.brais-footer__bottom { border-top: 1px solid var(--brais-color-mist-800); padding-top: var(--brais-space-5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--brais-space-3); font-size: var(--brais-font-size-small); color: var(--brais-color-mist-400); }
-
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .brais-base *, .brais-base *::before, .brais-base *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
-  .brais-button:active, a.brais-card:hover { transform: none; }
-}
+.brais-footer__bottom { border-top: var(--brais-border-width-hairline) solid var(--brais-color-mist-800); padding-top: var(--brais-space-5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--brais-space-3); font-size: var(--brais-font-size-small); color: var(--brais-color-mist-400); }

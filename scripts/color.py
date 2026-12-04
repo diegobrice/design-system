@@ -78,6 +78,17 @@ def resolve(scale):
 
 
 PAL = {k: resolve(v) for k, v in SCALES.items()}
+
+# ---------------------------------------------------------------------------
+# External colors: other brands' colors the site needs next to the palette.
+# They are NOT Brais colors: use them only for that brand (a WhatsApp button,
+# a chat mockup), never as decoration. Kept apart under "external".
+# ---------------------------------------------------------------------------
+EXTERNAL = [
+    # name,              hex,       usage
+    ("whatsapp",         "#25D366", "WhatsApp green: WhatsApp buttons and icons. Not a Brais color."),
+    ("whatsapp-bubble",  "#D9FDD3", "WhatsApp outgoing chat bubble, for chat mockups. Not a Brais color."),
+]
 P = lambda ref: PAL[ref.split("-")[0]][int(ref.split("-")[1])]  # noqa: E731
 
 # ---------------------------------------------------------------------------
@@ -91,6 +102,7 @@ SEMANTIC = [
     ("bg/brand",                "blue-600",    "blue-600",    "Brand blocks (hero, banners)"),
     ("bg/accent",               "yellow-400",  "yellow-400",  "Highlights, stickers, badges"),
     ("bg/brand-subtle",         "blue-100",    "blue-950",    "Chips, icons, selection"),
+    ("bg/accent-subtle",        "yellow-100",  "yellow-950",  "Soft yellow panels: open FAQ items, tips"),
     ("text/primary",            "mist-950",    "mist-50",     "Headings and paragraphs"),
     ("text/secondary",          "mist-700",    "mist-300",    "Descriptions, subtitles"),
     ("text/muted",              "mist-600",    "mist-400",    "Hints, dates, notes"),
@@ -125,6 +137,7 @@ CHECKS = [
     ("text/muted", "bg/page", 4.5),
     ("text/link", "bg/surface", 4.5), ("text/link", "bg/page", 4.5),
     ("text/on-brand", "bg/brand", 4.5), ("text/on-accent", "bg/accent", 4.5),
+    ("text/primary", "bg/accent-subtle", 4.5), ("text/secondary", "bg/accent-subtle", 4.5),
     ("action/text", "action/primary", 4.5), ("action/text", "action/primary-hover", 4.5),
     ("status/success", "status/success-bg", 4.5), ("status/warning", "status/warning-bg", 4.5),
     ("status/error", "status/error-bg", 4.5), ("status/info", "status/info-bg", 4.5),
@@ -160,6 +173,8 @@ def figma_primitives():
     for key, sc in SCALES.items():
         out[key] = {str(st): dtcg_color(PAL[key][st]) for st in STEPS}
         out[key]["$description"] = sc["role"]
+    out["external"] = {n: dtcg_color(h, d) for n, h, d in EXTERNAL}
+    out["external"]["$description"] = "Other brands' colors (WhatsApp). Not part of the Brais palette."
     return out
 
 

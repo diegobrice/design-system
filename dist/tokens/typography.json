@@ -10,6 +10,17 @@
     }
   },
   "Web Desktop": {
+    "Display XL": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "128",
+        "lineHeight": "90%",
+        "letterSpacing": "-3.5%",
+        "textCase": "none"
+      }
+    },
     "Display": {
       "type": "typography",
       "value": {
@@ -144,6 +155,17 @@
     }
   },
   "Web Mobile": {
+    "Display XL": {
+      "type": "typography",
+      "value": {
+        "fontFamily": "{fontFamilies.heading}",
+        "fontWeight": "ExtraBold",
+        "fontSize": "52",
+        "lineHeight": "90%",
+        "letterSpacing": "-3.5%",
+        "textCase": "none"
+      }
+    },
     "Display": {
       "type": "typography",
       "value": {

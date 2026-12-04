@@ -1,11 +1,48 @@
 # Components
 
-Load `@braispe/design-system/css` (plus `fonts.css`). Every component is a set of CSS classes
+Load `@braispe/design-system/brais.css` (plus `fonts.css`). Every component is a set of CSS classes
 prefixed `brais-` with BEM elements (`__`) and modifiers (`--`). They only use semantic tokens,
 so they work in light and dark mode without extra classes.
 
 Wrap the page (or a section) in `.brais-base` to get the page background, body font and
 `box-sizing: border-box`.
+
+## Loading only some components
+
+`brais.css` has every component. To load fewer, import the tokens and then the components you use
+from `components/` (each file is the same CSS as in `brais.css`):
+
+```css
+@import "@braispe/design-system/fonts.css";
+@import "@braispe/design-system/tokens.css";              /* always first */
+@import "@braispe/design-system/components/base.css";     /* .brais-base, .brais-icon, utilities */
+@import "@braispe/design-system/components/button.css";
+@import "@braispe/design-system/components/faq.css";
+```
+
+Files: `base`, `button`, `form`, `chip`, `eyebrow`, `alert`, `notification`, `pattern`, `card`
+(with `.brais-price`), `checklist`, `testimonial` (with `.brais-avatar`), `nav`, `hero`, `faq`,
+`floating`, `footer`. Don't load `brais.css` and component files together: the rules would be duplicated.
+
+## Customizing: public custom properties
+
+Button, chip, card and FAQ read public custom properties (`--brais-{component}-*`). They are unset
+by default, so nothing changes until you set one. Set them on `:root`, on a section or on your own
+class; they are inherited. Properties whose names start with `--_` are private: don't set them.
+
+```css
+/* every button on the page: thicker night border, rises 3 px on hover */
+:root {
+  --brais-button-border-width: var(--brais-border-width-xl);
+  --brais-button-border-color: var(--brais-color-text-primary);
+  --brais-button-shadow: var(--brais-shadow-hard-md);
+  --brais-button-shadow-hover: var(--brais-shadow-hard-xl);
+  --brais-button-lift: 3px;
+}
+```
+
+The `--bold` modifiers are presets of these properties: the look of brais.pe (night borders,
+deeper hard shadows, elements that rise on hover).
 
 ## Buttons
 
@@ -25,10 +62,26 @@ Always pill-shaped, DM Sans Bold. The primary button carries the hard shadow and
 |---|---|
 | `--secondary` | Outline, no shadow |
 | `--accent` | Yellow background |
+| `--white` | White background, night text, in both modes: for blue, yellow or night blocks |
 | `--text` | Text link with a hover background |
 | `--sm` / `--lg` | 40 px / 56 px high (default 48 px) |
 | `--block` | Full width |
 | `--icon` | Square, icon only (add `aria-label`) |
+| `--bold` | 3 px night border, 5 px hard shadow; rises 3 px with an 8 px shadow on hover. Combine with any color and size |
+
+| Public property | Default | |
+|---|---|---|
+| `--brais-button-border-width` | 2px | |
+| `--brais-button-border-color` | per variant (transparent, blue-200 on `--secondary`) | |
+| `--brais-button-shadow` | `--brais-shadow-hard` (`hard-sm` on `--sm`, none on `--secondary`) | At rest |
+| `--brais-button-shadow-hover` | the rest shadow | |
+| `--brais-button-lift` | 0px | How far it rises on hover |
+| `--brais-button-shadow-active` | 0 2px 0 | While pressed |
+| `--brais-button-press` | 4px | How far it sinks when pressed |
+
+They reach every variant, `--secondary` included, except `--text` and disabled buttons, which never
+get a border, a shadow or movement. To change one variant only, set the property on it:
+`.brais-button--secondary { --brais-button-shadow: none; }`.
 
 States: `disabled` or `aria-disabled="true"` for disabled, `aria-busy="true"` shows a spinner.
 
@@ -83,6 +136,12 @@ Tall fields (48 px, easy to tap), label always visible above, hints in plain wor
 </div>
 ```
 
+Chip modifiers: `--accent`, `--night`, `--surface` (white), `--brand` (electric blue), the status
+colors, and `--bold`: the "sticker" look, a 2.5 px night border with a 3 px hard shadow, slightly
+larger. Combine it with a color: `brais-chip brais-chip--surface brais-chip--bold`.
+Public properties: `--brais-chip-border-width` (0px), `--brais-chip-border-color` (transparent),
+`--brais-chip-shadow` (none).
+
 Alert modifiers: `--success`, `--warning`, `--error`, `--info` (default). Use `role="alert"` for errors.
 
 ### Notification
@@ -114,9 +173,14 @@ queries, so titles scale with the card, not the viewport.
 |---|---|
 | `.brais-card--featured` | Dark border + hard shadow (the plan you want people to pick) |
 | `.brais-card--brand` | Electric blue background, white text |
+| `.brais-card--bold` | 3 px night border, 8 px hard shadow; as a link it rises 6 px with a 14 px shadow |
 | `.brais-card__spark` | A spark SVG pinned to the top-right corner |
 | `.brais-price` | Big price figure; put the unit in `<small>` |
 | `.brais-checklist` | List with yellow check bullets |
+
+Public properties (they override `--featured` and `--brand` too): `--brais-card-border-width`,
+`--brais-card-border-color`, `--brais-card-radius` (24px), `--brais-card-shadow`,
+`--brais-card-shadow-hover` and `--brais-card-lift` (4px; the last two only on link cards).
 
 ### Testimonial
 
@@ -209,6 +273,7 @@ CDNs resolve them as long as you load `brais.css` from the package.
 </div>
 
 <a class="brais-floating" href="https://wa.me/…" aria-label="Write me on WhatsApp">…</a>
+<a class="brais-floating brais-floating--whatsapp" href="https://wa.me/…">…Write me</a>
 
 <footer class="brais-footer">
   <div class="brais-footer__top">
@@ -219,6 +284,14 @@ CDNs resolve them as long as you load `brais.css` from the package.
 </footer>
 ```
 
+FAQ modifier `--bold`: 3 px night border, 24 px corners, soft yellow background and a 5 px hard
+shadow when open, yellow toggle. Public properties: `--brais-faq-border-width`,
+`--brais-faq-border-color`, `--brais-faq-radius`, `--brais-faq-bg`, `--brais-faq-bg-open` and
+`--brais-faq-shadow-open`.
+
+`.brais-floating--whatsapp` paints the floating button WhatsApp green (an [external color](colors.md#external-colors))
+with night text and border. Use it only for links that open WhatsApp.
+
 ## Utilities
 
 | Class | Use |
@@ -227,7 +300,7 @@ CDNs resolve them as long as you load `brais.css` from the package.
 | `.brais-container` | Centered content up to `--brais-content-width` with side gutters |
 | `.brais-highlight` | One word on a yellow marker (the brand highlight) |
 | `.brais-icon` | Sizes an inline SVG icon to the text (1.5em) |
-| `.brais-text-{display,h1,h2,h3,h4,stat,lead,body,body-strong,small,label,button}` | Text styles |
+| `.brais-text-{display-xl,display,h1,h2,h3,h4,stat,lead,body,body-strong,small,label,button}` | Text styles |
 | `.brais-light-only` / `.brais-dark-only` | Show only in one mode |
 
 `prefers-reduced-motion` is respected inside `.brais-base`.
